@@ -1,0 +1,2 @@
+audit,onix_file,epub_file,verdict,score,errors,warnings,infos,issue_id,severity,area,title,detail,suggestion
+0,examples/inputs/clean_ref_30.xml,examples/inputs/clean.epub,CLEAR,100,0,0,0,NONE,pass,,No findings,,,

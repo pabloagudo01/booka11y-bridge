@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookA11y Bridge — local ONIX ↔ EPUB accessibility cross-audit (0 uploads)</title>
+<meta name="description" content="Free browser tool that cross-audits ONIX 3.0/3.1 accessibility metadata against EPUB 3 content and metadata. Validates ONIX against the official EDItEUR XSD, verifies claims like alt text, TOC, page navigation and hazards against the actual EPUB, and gives copy-paste repair snippets. Everything runs in your tab — no uploads, no accounts.">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="%%SITE_URL%%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BookA11y Bridge — ONIX ↔ EPUB accessibility cross-audit">
+<meta property="og:description" content="Catch ONIX accessibility claims that the EPUB does not support — locally, in seconds, with zero uploads.">
+<meta property="og:url" content="%%SITE_URL%%">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#102a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102a43'/%3E%3Cpath d='M16 20h14c4 0 8 3 8 7v20c0-3-3-5-7-5H16z' fill='%23fff'/%3E%3Cpath d='M48 20H34c-4 0-8 3-8 7v20c0-3 3-5 7-5h15z' fill='%2386e0c4'/%3E%3Cpath d='M26 38l5 5 9-11' fill='none' stroke='%23102a43' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BookA11y Bridge",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any modern browser (Chrome, Edge, Firefox, Safari)",
+      "url": "%%SITE_URL%%",
+      "description": "Local, zero-upload cross-audit of ONIX 3.0/3.1 accessibility metadata against EPUB 3 accessibility metadata and content. Validates ONIX against the official EDItEUR XSD and reports unsupported claims with repair snippets.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+      "featureList": [
+        "ONIX 3.0 and 3.1 XSD validation (reference and short tags)",
+        "EPUB 3 accessibility metadata validation mirroring DAISY Ace rules",
+        "Observed-content verification of alt text, headings, TOC, page navigation, MathML, ARIA and media overlays",
+        "ONIX ↔ EPUB conformance and hazard comparison",
+        "Deterministic JSON, CSV, SARIF and HTML reports",
+        "Copy-paste repair snippets"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my ONIX and EPUB files uploaded anywhere?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. BookA11y Bridge runs entirely in your browser tab using WebAssembly. There is no server-side processing, no fetch or XHR request for your files, no analytics and no account. You can verify it in the Network tab or by opening the page from a local file."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does this replace EPUBCheck, DAISY Ace or a legal accessibility audit?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. BookA11y Bridge is an EAA preflight cross-audit. It validates ONIX against the official EDItEUR XSD, checks EPUB 3 accessibility metadata against Ace 1.4.6 vocabulary rules and verifies observable claims in spine content. It does not validate the OCF container (e.g. the mimetype entry) and does not replace EPUBCheck, DAISY Ace or issue a legal accessibility certification. Run EPUBCheck, DAISY Ace and manual assistive-technology testing as well."}
+        },
+        {
+          "@type": "Question",
+          "name": "What kinds of mismatches does the cross-audit find?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Examples: ONIX says the book has short alternative text but the EPUB has images without alt attributes; ONIX claims page-list navigation or print-equivalent page numbers that the EPUB does not contain; ONIX claims EPUB Accessibility 1.1 / WCAG 2.2 AA while the EPUB metadata omits or lowers the dcterms:conformsTo statement; hazard codes in ONIX contradict schema:accessibilityHazard in the OPF; required EPUB accessibility metadata is missing; ONIX contains unknown List 196 codes or non-hazard values under ProductFormFeatureType 12."}
+        },
+        {
+          "@type": "Question",
+          "name": "Which ONIX releases and formats are supported?",
+          "acceptedAnswer": {"@type": "Answer", "text": "ONIX 3.0 (3.0.8 schemas) and ONIX 3.1 (3.1.3 schemas), BookProduct messages, in both reference-tag and short-tag namespaces. ONIX 2.1 is not supported."}
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the demo pair labelled “derived”?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The demo EPUB is the real Project Gutenberg edition of Pride and Prejudice (#1342), which carries an ISBN and partial accessibility metadata. The demo ONIX is a small fixture modelled on the accessibility block of a real publisher record (De Gruyter, via RUA) and re-keyed to that ISBN/title so that the two files describe the same product. It exists to show a realistic overclaim; it is not a real ONIX record for that edition."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it offline or in CI?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. The web app works from a local file with no network access and offers JSON, CSV, SARIF and HTML exports. A native CLI (booka11y) with the same engine is included for CI pipelines, and exit code 1 signals a BLOCK verdict."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#tool">Skip to the audit tool</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="BookA11y Bridge home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" role="img"><rect width="64" height="64" rx="14" fill="#102a43"/><path d="M16 20h14c4 0 8 3 8 7v20c0-3-3-5-7-5H16z" fill="#fff"/><path d="M48 20H34c-4 0-8 3-8 7v20c0-3 3-5 7-5h15z" fill="#86e0c4"/><path d="M26 38l5 5 9-11" fill="none" stroke="#102a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">BookA11y <span>Bridge</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#tool">Audit tool</a>
+      <a href="#how">How it works</a>
+      <a href="#checks">What it checks</a>
+      <a href="#pricing">Free vs Pro</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="%%PRO_URL%%" target="_blank" rel="noopener">Get Pro access <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">ONIX 3 ↔ EPUB 3 accessibility cross-audit</p>
+        <h1 id="hero-title">Your ONIX says the book is accessible.<br><span class="hl">Does the EPUB agree?</span></h1>
+        <p class="lede">BookA11y Bridge cross-checks ONIX 3.0/3.1 accessibility metadata against the EPUB’s own metadata <em>and its actual content</em> — in one tab, in seconds. It validates ONIX against the official EDItEUR XSD, verifies claims like alt text, page navigation and hazards, and hands you review-ready repair snippets.</p>
+        <ul class="hero-points">
+          <li><strong>Zero upload.</strong> Files never leave your browser — no server, no account, no telemetry.</li>
+          <li><strong>Both sides, one report.</strong> ONIX XSD + List 196/143 semantics, EPUB metadata rules mirroring Ace 1.4.6, and observed-content checks.</li>
+          <li><strong>Deterministic output.</strong> Same inputs → byte-identical JSON. Native CLI and WASM engine share one code path.</li>
+          <li><strong>Built for EAA preflight.</strong> Catch overstated accessibility claims before they reach retailers, libraries or auditors.</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#tool">Run a local cross-audit</a>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Free forever for single audits. Pro adds policy gates, baselines and CI hand-off via GitHub Issues.</p>
+      </div>
+
+      <div class="hero-tool" id="tool">
+        <div class="tool-card">
+          <div class="tool-head">
+            <h2>Cross-audit a pair</h2>
+            <span class="pill pill-safe" title="No network request is made with your files">Local only · 0 uploads</span>
+          </div>
+
+          <div class="drop-grid">
+            <div class="drop" id="drop-onix" tabindex="0" role="button" aria-label="Add ONIX 3 files: drop files here or press Enter to browse">
+              <input type="file" id="input-onix" accept=".xml,.onix,text/xml,application/xml" multiple hidden>
+              <div class="drop-icon" aria-hidden="true">ONIX</div>
+              <p class="drop-title">Drop ONIX 3.0 / 3.1 XML</p>
+              <p class="drop-sub">or click to choose · multiple allowed</p>
+              <p class="drop-sample">Official samples &amp; real publisher messages supported</p>
+            </div>
+            <div class="drop" id="drop-epub" tabindex="0" role="button" aria-label="Add EPUB 3 files: drop files here or press Enter to browse">
+              <input type="file" id="input-epub" accept=".epub,application/epub+zip" multiple hidden>
+              <div class="drop-icon drop-icon-epub" aria-hidden="true">EPUB</div>
+              <p class="drop-title">Drop EPUB 3 file(s)</p>
+              <p class="drop-sub">or click to choose · multiple allowed</p>
+              <p class="drop-sample">Reflowable or fixed-layout · .epub only</p>
+            </div>
+          </div>
+
+          <div class="file-lists">
+            <div class="file-list" id="list-onix" aria-live="polite" aria-label="Selected ONIX files"></div>
+            <div class="file-list" id="list-epub" aria-live="polite" aria-label="Selected EPUB files"></div>
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" id="btn-run" class="btn btn-primary btn-lg" disabled>Run local cross-audit</button>
+            <div class="tool-secondary">
+              <button type="button" id="btn-demo" class="btn btn-secondary">Load demo pair</button>
+              <button type="button" id="btn-clear" class="btn btn-ghost" disabled>Clear</button>
+            </div>
+          </div>
+
+          <div class="run-status" id="run-status" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="run-status-text">Add one ONIX file and one EPUB file to start. Nothing is sent anywhere.</span>
+          </div>
+          <div class="progress" id="progress" hidden><div class="progress-bar" id="progress-bar"></div></div>
+
+          <p class="privacy-note"><span aria-hidden="true">🔒</span> No <code>fetch()</code>, no <code>XMLHttpRequest</code>, no cookies, no analytics. Works offline from a local <code>file://</code> copy. <a href="#privacy">Verify it yourself</a>.</p>
+        </div>
+        <p class="tool-footnote">Demo pair: real Project Gutenberg EPUB (<em>Pride and Prejudice</em>, #1342) + a derived ONIX fixture modelled on a real publisher’s accessibility block. What you see is a realistic overclaim — not a live publisher record.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="results-section" hidden aria-labelledby="results-title" tabindex="-1">
+    <div class="wrap">
+      <div class="results-top">
+        <div>
+          <p class="eyebrow">Audit result</p>
+          <h2 id="results-title">Cross-audit report</h2>
+        </div>
+        <div class="export-row" id="export-row" role="group" aria-label="Download report"></div>
+      </div>
+      <div id="portfolio-bar" class="portfolio-bar" hidden></div>
+      <div id="error-banner" class="banner banner-error" hidden role="alert"></div>
+      <div id="report-root"></div>
+    </div>
+  </section>
+
+  <section id="how" class="content-section" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">Two files enter. One honest answer comes out.</h2>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num" aria-hidden="true">1</div>
+          <h3>ONIX is validated, not just read</h3>
+          <p>The message’s namespace and root element select the bundled official EDItEUR schema (ONIX 3.0.8 or 3.1.3, reference or short tags). <code>libxml2</code> compiled to WebAssembly validates the XML in your tab. Then List 196 accessibility codes, List 143 hazard codes, conformance codes, certifier and assessment date are decoded with their official meanings.</p>
+        </article>
+        <article class="step">
+          <div class="step-num" aria-hidden="true">2</div>
+          <h3>The EPUB is opened and checked</h3>
+          <p>The container, package document, manifest, spine, navigation document and spine XHTML are read with strict size and compression-ratio limits. Accessibility metadata is checked against the W3C discoverability vocabulary and DAISY Ace 1.4.6 rules. Observable claims are then compared with what the content actually contains: images with or without alt text, headings, MathML, ARIA roles, page-list navigation, page breaks, media overlays and language tags.</p>
+        </article>
+        <article class="step">
+          <div class="step-num" aria-hidden="true">3</div>
+          <h3>Claims meet evidence</h3>
+          <p>Each ONIX feature code is placed beside the EPUB’s matching declaration and the observed content. The result is a 20-row agreement matrix — agree, overclaimed, underclaimed, unverifiable — plus conformance and hazard comparisons. Every finding cites the exact codes, counts or strings it is based on.</p>
+        </article>
+        <article class="step">
+          <div class="step-num" aria-hidden="true">4</div>
+          <h3>You get snippets, not vague advice</h3>
+          <p>Repair snippets are labelled by safety: <code>verified_observed</code> (generated from a fact observed in the EPUB), <code>align_to_other_file</code> (matches an explicit statement in the other file) or <code>manual_review</code> (a commented checklist for claims that must be removed or corrected by a human). Nothing is auto-applied.</p>
+        </article>
+      </div>
+
+      <div class="callout" id="privacy">
+        <h3>Privacy you can audit</h3>
+        <p>BookA11y Bridge is a static page. The ONIX and EPUB files you choose are read with the browser’s File API and processed by WebAssembly in the same tab. The page makes <strong>no network request</strong> with your data: there is no backend, no upload endpoint and no third-party script. The only external links are GitHub Issues (for the Pro request channel, opened only if you click) and documentation references. Save the page to disk and open <code>index.html</code> with your Wi-Fi off — it still works.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="checks" class="content-section alt" aria-labelledby="checks-title">
+    <div class="wrap">
+      <p class="eyebrow">What it checks</p>
+      <h2 id="checks-title">A focused crosswalk between ONIX 3 and EPUB 3 accessibility</h2>
+      <div class="check-columns">
+        <div class="check-card">
+          <h3>ONIX side</h3>
+          <ul>
+            <li>Well-formedness, supported release (3.0 / 3.1) and BookProduct root</li>
+            <li>XSD validation against bundled official EDItEUR schemas (reference &amp; short tags)</li>
+            <li>List 196 codes under <code>ProductFormFeatureType 09</code>, including conformance (02–04), WCAG version (80–82), level (84–86), certifier (90), date (91), summary (00) and exceptions (75–77)</li>
+            <li>List 143 hazard codes under <code>ProductFormFeatureType 12</code> only (00, 13–18, 24–26); physical-product warnings are rejected as hazards</li>
+            <li>ISBN-10/ISBN-13 normalisation and checksum, duplicate codes, empty summaries, PDF/UA codes on EPUB products, exception + conformance conflicts</li>
+          </ul>
+        </div>
+        <div class="check-card">
+          <h3>EPUB side</h3>
+          <ul>
+            <li>ZIP/container/OPF integrity with entry-count, size and compression-ratio guards</li>
+            <li>Required and recommended accessibility metadata (<code>accessMode</code>, <code>accessibilityFeature</code>, <code>accessibilityHazard</code>, <code>accessibilitySummary</code>, <code>accessModeSufficient</code>)</li>
+            <li>Vocabulary validation, <code>none</code> conflicts, the Ace <code>unknownMotionSimultationHazard</code> typo and discouraged <code>accessibilityAPI</code>/<code>accessibilityControl</code></li>
+            <li>Recognised <code>dcterms:conformsTo</code> profiles (EPUB Accessibility 1.0/1.1 × WCAG 2.0/2.1/2.2 × A/AA/AAA)</li>
+            <li>Spine content: <code>&lt;img&gt;</code> alt text and decorative marking, headings, MathML, ARIA, nav <code>toc</code>/<code>landmarks</code>/<code>page-list</code>, page breaks, SMIL overlays, audio/video, fixed-layout and viewport zoom blocking, document language</li>
+          </ul>
+        </div>
+        <div class="check-card">
+          <h3>Cross-audit</h3>
+          <ul>
+            <li>Product matching by ISBN-13 (with title fallback, clearly flagged)</li>
+            <li>20-row claim matrix: ONIX code ↔ EPUB feature declaration ↔ observed content</li>
+            <li>Conformance profile comparison (spec version, WCAG version, level; over- and under-claims)</li>
+            <li>Hazard comparison per type (flashing, sound, motion simulation): present / absent / unknown</li>
+            <li>Accessibility summary presence on both sides</li>
+            <li>Deterministic findings, scores and verdicts: <strong>BLOCK</strong> (errors), <strong>REVIEW</strong> (warnings), <strong>CLEAR</strong></li>
+          </ul>
+        </div>
+      </div>
+      <p class="scope-warning"><strong>Honest scope.</strong> BookA11y Bridge is an EAA preflight for ONIX 3.0/3.1 ↔ EPUB 3: it does not validate the OCF container (e.g. the <code>mimetype</code> entry), and does not replace EPUBCheck, DAISY Ace or issue a legal accessibility certification. Extended descriptions, contrast, TTS hinting, transcripts, audio descriptions and math descriptions are compared as declarations only and reported as unverifiable where they cannot be observed safely. Absence of a feature is only asserted when every spine document parsed cleanly; otherwise the claim is downgraded to “not verified”.</p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <caption>How BookA11y Bridge relates to existing tools</caption>
+          <thead><tr><th scope="col">Need</th><th scope="col">DAISY Ace / EPUBCheck</th><th scope="col">ONIX validators (e.g. Lantia, onixchecker)</th><th scope="col">BookA11y Bridge</th></tr></thead>
+          <tbody>
+            <tr><td>EPUB 3 accessibility checks</td><td class="yes">Yes (Ace is the reference)</td><td class="no">No</td><td class="partial">Metadata rules mirror Ace 1.4.6 + observable content checks</td></tr>
+            <tr><td>ONIX XSD validation</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes (official 3.0.8 / 3.1.3 XSD, reference &amp; short)</td></tr>
+            <tr><td>ONIX ↔ EPUB claim agreement</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes — the reason this tool exists</td></tr>
+            <tr><td>Runs locally with zero upload</td><td class="partial">Ace CLI/Node is local</td><td class="partial">Varies by product</td><td class="yes">Yes, entirely in the browser tab</td></tr>
+            <tr><td>Repair snippets</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes, with safety labels</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="content-section" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <p class="eyebrow">Free vs Pro</p>
+      <h2 id="pricing-title">Free for every audit. Pro for teams that ship every week.</h2>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Free</h3>
+          <p class="price">€0 <span>forever</span></p>
+          <ul>
+            <li>Unlimited local cross-audits in your browser</li>
+            <li>ONIX 3.0 / 3.1 XSD validation, reference &amp; short tags</li>
+            <li>Full 20-row agreement matrix, conformance and hazard checks</li>
+            <li>Repair snippets with safety labels</li>
+            <li>JSON, CSV, SARIF and standalone HTML exports</li>
+            <li>No account, no upload, no telemetry</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="#tool">Start auditing</a>
+        </article>
+        <article class="price-card pro">
+          <div class="price-head"><h3>Pro</h3><span class="pill pill-pro">Access requests open</span></div>
+          <p class="price">Team plan <span>via GitHub Issues</span></p>
+          <ul>
+            <li>CI gate: native CLI with policy thresholds and baseline regression diffs</li>
+            <li>Portfolio rules: require conformance/hazard metadata per imprint or collection</li>
+            <li>Saved baselines and “new since last release” findings</li>
+            <li>Custom crosswalk packs and private rule toggles</li>
+            <li>Priority support and onboarding for conversion vendors</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="%%PRO_URL%%" target="_blank" rel="noopener">Request Pro access on GitHub Issues <span aria-hidden="true">↗</span></a>
+          <p class="price-note">At launch, Pro access requests are handled through the public GitHub issue tracker. See the CTA label: <code>pro-access</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="content-section alt" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions publishers and accessibility testers ask</h2>
+      <details class="faq">
+        <summary>Are my ONIX and EPUB files uploaded anywhere?</summary>
+        <p>No. BookA11y Bridge runs entirely in your browser tab using WebAssembly. There is no server-side processing, no <code>fetch</code> or <code>XMLHttpRequest</code> for your files, no analytics and no account. You can verify it in the Network tab or by opening the page from a local file with your connection off.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this replace EPUBCheck, DAISY Ace or a legal accessibility audit?</summary>
+        <p>No. It is an EAA preflight cross-audit. It validates ONIX against the official EDItEUR XSD, checks EPUB 3 accessibility metadata against Ace 1.4.6 vocabulary rules and verifies observable claims in spine content. It does not validate the OCF container (e.g. the mimetype entry) and does not replace EPUBCheck, DAISY Ace or issue a legal accessibility certification. Run EPUBCheck, DAISY Ace and manual assistive-technology testing as well.</p>
+      </details>
+      <details class="faq">
+        <summary>What kinds of mismatches does the cross-audit find?</summary>
+        <p>For example: ONIX says the book has short alternative text but the EPUB has images without <code>alt</code> attributes; ONIX claims page-list navigation or print-equivalent page numbers that the EPUB does not contain; ONIX claims EPUB Accessibility 1.1 / WCAG 2.2 AA while the EPUB metadata omits or lowers the <code>dcterms:conformsTo</code> statement; ONIX hazard codes contradict <code>schema:accessibilityHazard</code>; required EPUB accessibility metadata is missing; ONIX contains unknown List 196 codes or non-hazard values under type 12.</p>
+      </details>
+      <details class="faq">
+        <summary>Which ONIX releases and formats are supported?</summary>
+        <p>ONIX 3.0 (3.0.8 schemas) and ONIX 3.1 (3.1.3 schemas), BookProduct messages, in both reference-tag and short-tag namespaces. ONIX 2.1 is out of scope.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is the demo pair labelled “derived”?</summary>
+        <p>The demo EPUB is the real Project Gutenberg edition of <em>Pride and Prejudice</em> (#1342), which carries an ISBN and partial accessibility metadata. The demo ONIX is a small fixture modelled on the accessibility block of a real publisher record (De Gruyter, via RUA) and re-keyed to that ISBN and title so both files describe the same product. It demonstrates a realistic overclaim; it is not a real ONIX record for that edition.</p>
+      </details>
+      <details class="faq">
+        <summary>How do you match an ONIX product to an EPUB?</summary>
+        <p>First by normalised ISBN-13 (ONIX ProductIDType 15 / 02 and EPUB identifier-type 15). If no ISBN matches, the engine falls back to an exact normalised title match and flags it as <code>CROSS_MATCHED_BY_TITLE</code>. If neither matches, the audit is blocked with <code>CROSS_NO_ISBN_MATCH</code> so you never compare two unrelated products silently.</p>
+      </details>
+      <details class="faq">
+        <summary>Can I use it in CI?</summary>
+        <p>Yes. The same C++17 engine compiles to a native CLI (<code>booka11y</code>) and a WASI WebAssembly reactor. The CLI exits with code 1 on a BLOCK verdict and exports JSON, CSV, SARIF and HTML. The bundled GitHub Actions workflow in the repository shows a ready-made job.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">BookA11y Bridge <span>v%%VERSION%%</span></p>
+      <p>Local ONIX 3 ↔ EPUB 3 accessibility cross-audit. Independent project; not affiliated with EDItEUR, the W3C, the DAISY Consortium or Google’s EpubCheck. ONIX is a trademark of EDItEUR.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#tool">Audit tool</a>
+      <a href="#checks">Checks</a>
+      <a href="#pricing">Pricing</a>
+      <a href="%%PRO_URL%%" target="_blank" rel="noopener">GitHub Issues</a>
+      <a href="%%REPO_URL%%" target="_blank" rel="noopener" rel="noopener">Source</a>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p><strong>Third-party components.</strong> Engine: C++17 (MIT) with miniz 3.0.2 (MIT). XML Schema validation: libxml2-wasm 0.7.2 (MIT wrapper; libxml2 under MIT). Official EDItEUR ONIX 3.0.8 and 3.1.3 schemas are bundled for validation and remain © EDItEUR. Web bundle: no third-party JavaScript beyond libxml2-wasm. <strong>Disclaimer:</strong> this tool produces automated preflight signals, not legal advice or a certification of accessibility.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap"><p class="noscript">BookA11y Bridge needs JavaScript and WebAssembly to run locally in your browser. Nothing is sent to a server; the tool simply cannot execute without JavaScript.</p></div>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>

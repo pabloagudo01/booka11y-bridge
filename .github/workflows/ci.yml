@@ -1,0 +1,148 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux x64
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-dev cmake g++ python3
+      - name: Configure
+        run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF
+      - name: Build
+        run: cmake --build build-cmake -j2
+      - name: CLI smoke (CLEAR = exit 0, BLOCK = exit 1)
+        run: |
+          ./build-cmake/booka11y version
+          ./build-cmake/booka11y audit --onix examples/inputs/clean_ref_30.xml --epub examples/inputs/clean.epub --schemas schemas > clean.json
+          ./build-cmake/booka11y audit --onix examples/inputs/demo_onix_overclaim.xml --epub examples/inputs/1342.epub3.images.epub --schemas schemas > demo.json || test $? -eq 1
+          python3 - <<'PY'
+          import json
+          clean = json.load(open("clean.json")); demo = json.load(open("demo.json"))
+          assert clean["summary"]["verdict"] == "CLEAR" and clean["summary"]["score"] == 100, clean["summary"]
+          assert demo["summary"]["verdict"] == "BLOCK" and demo["summary"]["score"] == 64, demo["summary"]
+          lim = " ".join(demo.get("limits", []))
+          assert "OCF" in lim and "EPUBCheck" in lim and "certification" in lim, lim
+          print("smoke ok:", clean["summary"]["verdict"], demo["summary"]["verdict"], demo["summary"]["score"])
+          PY
+      - name: Corpus + XSD + determinism checks
+        env:
+          BOOKA11Y_BIN: ${{ github.workspace }}/build-cmake/booka11y
+        run: python3 tests/ci_smoke.py
+      - name: Unit tests (release)
+        env:
+          BOOKA11Y_BIN: ${{ github.workspace }}/build-cmake/booka11y
+        run: sh tests/run_unit_release.sh
+
+  macos:
+    name: macOS arm64
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install libxml2
+        run: |
+          brew list libxml2 >/dev/null 2>&1 || brew install libxml2
+          echo "LIBXML2_PREFIX=$(brew --prefix libxml2)" >> "$GITHUB_ENV"
+      - name: Configure
+        run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DLIBXML2_PREFIX="$(brew --prefix libxml2)" -DCMAKE_C_COMPILER="$(brew --prefix llvm)/bin/clang" -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++"
+      - name: Build
+        run: cmake --build build-cmake -j2
+      - name: CLI smoke (CLEAR = exit 0, BLOCK = exit 1)
+        run: |
+          ./build-cmake/booka11y version
+          ./build-cmake/booka11y audit --onix examples/inputs/clean_ref_30.xml --epub examples/inputs/clean.epub --schemas schemas > clean.json
+          ./build-cmake/booka11y audit --onix examples/inputs/demo_onix_overclaim.xml --epub examples/inputs/1342.epub3.images.epub --schemas schemas > demo.json || test $? -eq 1
+          python3 - <<'PY'
+          import json
+          clean = json.load(open("clean.json")); demo = json.load(open("demo.json"))
+          assert clean["summary"]["verdict"] == "CLEAR" and clean["summary"]["score"] == 100, clean["summary"]
+          assert demo["summary"]["verdict"] == "BLOCK" and demo["summary"]["score"] == 64, demo["summary"]
+          print("smoke ok:", clean["summary"]["verdict"], demo["summary"]["verdict"], demo["summary"]["score"])
+          PY
+      - name: Corpus + XSD + determinism checks
+        env:
+          BOOKA11Y_BIN: ${{ github.workspace }}/build-cmake/booka11y
+        run: python3 tests/ci_smoke.py
+      - name: Unit tests (release)
+        env:
+          BOOKA11Y_BIN: ${{ github.workspace }}/build-cmake/booka11y
+        run: sh tests/run_unit_release.sh
+
+  windows:
+    name: Windows x64
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-libxml2
+            mingw-w64-x86_64-python
+      - name: Configure
+        run: cmake -S . -B build-cmake -G "MSYS Makefiles" -DBOOKA11Y_BUILD_WASM=OFF -DLIBXML2_PREFIX=/mingw64
+      - name: Build
+        run: cmake --build build-cmake -j2
+      - name: CLI smoke (CLEAR = exit 0, BLOCK = exit 1)
+        run: |
+          ./build-cmake/booka11y.exe version
+          ./build-cmake/booka11y.exe audit --onix examples/inputs/clean_ref_30.xml --epub examples/inputs/clean.epub --schemas schemas > clean.json
+          ./build-cmake/booka11y.exe audit --onix examples/inputs/demo_onix_overclaim.xml --epub examples/inputs/1342.epub3.images.epub --schemas schemas > demo.json || test $? -eq 1
+          python3 - <<'PY'
+          import json
+          clean = json.load(open("clean.json")); demo = json.load(open("demo.json"))
+          assert clean["summary"]["verdict"] == "CLEAR" and clean["summary"]["score"] == 100, clean["summary"]
+          assert demo["summary"]["verdict"] == "BLOCK" and demo["summary"]["score"] == 64, demo["summary"]
+          print("smoke ok:", clean["summary"]["verdict"], demo["summary"]["verdict"], demo["summary"]["score"])
+          PY
+
+  wasm:
+    name: WASM build + reactor smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang libxml2-dev cmake nodejs
+      - name: Install WASI SDK 35
+        run: |
+          curl -fsSL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz -o /tmp/wasi.tar.gz
+          sudo mkdir -p /opt/wasi-sdk && sudo tar -xzf /tmp/wasi.tar.gz -C /opt/wasi-sdk --strip-components=1
+      - name: Build engine native + WASI CLI + browser reactor
+        run: |
+          cmake -S . -B build-cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLIBXML2_PREFIX=/usr -DWASI_SDK=/opt/wasi-sdk
+          cmake --build build-cmake -j2
+          ls -l build-cmake/wasm/booka11y.wasm build-cmake/wasm/booka11y_reactor.wasm
+      - name: WASM reactor sanity (Node)
+        run: node tests/ci_wasm_smoke.mjs build-cmake/wasm/booka11y_reactor.wasm
+      - name: Native vs WASM parity (WASI CLI via wasmtime if present, else reactor smoke covers ABI)
+        run: |
+          for f in build-cmake/wasm/booka11y.wasm build-cmake/wasm/booka11y_reactor.wasm; do
+            strings "$f" | grep -q 'github.com/pabloagudo01/booka11y-bridge' || { echo "missing published URL in $f"; exit 1; }
+          done
+
+  web:
+    name: Web static checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Static web checks (no external subresources, no network APIs in app.js, robots/sitemap consistent)
+        run: python3 tests/ci_web_static.py

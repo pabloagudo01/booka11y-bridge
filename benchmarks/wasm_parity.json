@@ -1,0 +1,130 @@
+{
+  "schema": "booka11y-bridge/parity/1.0",
+  "node": "v25.4.0",
+  "engine": "1.0.0",
+  "cases": 15,
+  "pass": 15,
+  "fail": 0,
+  "results": [
+    {
+      "id": "clean_ref_30",
+      "parity": true,
+      "wasm_sha256_12": "dd53bdf04173",
+      "native_sha256_12": "dd53bdf04173",
+      "bytes": 10516,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "clean_short_30",
+      "parity": true,
+      "wasm_sha256_12": "3a6f8f184cf6",
+      "native_sha256_12": "3a6f8f184cf6",
+      "bytes": 10507,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "clean_ref_31",
+      "parity": true,
+      "wasm_sha256_12": "8c559a3a4655",
+      "native_sha256_12": "8c559a3a4655",
+      "bytes": 10516,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "clean_short_31",
+      "parity": true,
+      "wasm_sha256_12": "fa3101dc94f8",
+      "native_sha256_12": "fa3101dc94f8",
+      "bytes": 10507,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "drift_clean_onix_real_epub",
+      "parity": true,
+      "wasm_sha256_12": "cecf23950f30",
+      "native_sha256_12": "cecf23950f30",
+      "bytes": 16082,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "overclaim_degruyter_style",
+      "parity": true,
+      "wasm_sha256_12": "4288f632ffcc",
+      "native_sha256_12": "4288f632ffcc",
+      "bytes": 18700,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "hazard_contradiction",
+      "parity": true,
+      "wasm_sha256_12": "d2a81f06b87a",
+      "native_sha256_12": "d2a81f06b87a",
+      "bytes": 11027,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "hazard_missing_epub",
+      "parity": true,
+      "wasm_sha256_12": "5187b7c4085a",
+      "native_sha256_12": "5187b7c4085a",
+      "bytes": 11692,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "epub_bad_meta",
+      "parity": true,
+      "wasm_sha256_12": "d8f363f9c13d",
+      "native_sha256_12": "d8f363f9c13d",
+      "bytes": 11822,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "conformance_underclaim",
+      "parity": true,
+      "wasm_sha256_12": "a3124a1a976a",
+      "native_sha256_12": "a3124a1a976a",
+      "bytes": 11141,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "img_no_alt_overclaim",
+      "parity": true,
+      "wasm_sha256_12": "165c26a7ecfd",
+      "native_sha256_12": "165c26a7ecfd",
+      "bytes": 12363,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "onix_unknown_code",
+      "parity": true,
+      "wasm_sha256_12": "62af717cf166",
+      "native_sha256_12": "62af717cf166",
+      "bytes": 11433,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "onix_bad_hazard",
+      "parity": true,
+      "wasm_sha256_12": "5c8d8c456a0f",
+      "native_sha256_12": "5c8d8c456a0f",
+      "bytes": 11038,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "onix_empty_summary",
+      "parity": true,
+      "wasm_sha256_12": "6df5326405f5",
+      "native_sha256_12": "6df5326405f5",
+      "bytes": 11162,
+      "xsd_status": "valid"
+    },
+    {
+      "id": "clean_wcag22",
+      "parity": true,
+      "wasm_sha256_12": "3aeae025fd95",
+      "native_sha256_12": "3aeae025fd95",
+      "bytes": 10516,
+      "xsd_status": "valid"
+    }
+  ]
+}

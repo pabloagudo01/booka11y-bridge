@@ -1,0 +1,1720 @@
+{
+  "engine": "booka11y 1.0.0 (engine 1.0.0)",
+  "sections": {
+    "pairs": {
+      "total": 15,
+      "pass": 15,
+      "rows": [
+        {
+          "id": "clean_ref_30",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "CLEAR",
+          "score": 100,
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [],
+          "ms": 65.4,
+          "sha256": "cdec24f382b36605",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "clean_short_30",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "CLEAR",
+          "score": 100,
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [],
+          "ms": 60.7,
+          "sha256": "bab1e014775427d6",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "clean_ref_31",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "CLEAR",
+          "score": 100,
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [],
+          "ms": 63.5,
+          "sha256": "0e00ee6fd2f68314",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "clean_short_31",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "CLEAR",
+          "score": 100,
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [],
+          "ms": 60.9,
+          "sha256": "22994967999bcbd4",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "drift_clean_onix_real_epub",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 77,
+          "errors": 1,
+          "warnings": 5,
+          "infos": 0,
+          "issues": [
+            "META_CONFORMS_MISSING",
+            "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+            "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+            "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+            "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+            "CROSS_CONFORMANCE_OVERCLAIM"
+          ],
+          "ms": 60.1,
+          "sha256": "2f4743f760140e93",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 5,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "overclaim_degruyter_style",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 64,
+          "errors": 3,
+          "warnings": 4,
+          "infos": 5,
+          "issues": [
+            "ONIX_CONFORMANCE_WITHOUT_CERTIFIER",
+            "ONIX_CONFORMANCE_WITHOUT_DATE",
+            "META_CONFORMS_MISSING",
+            "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+            "CROSS_FEATURE_UNDECLARED",
+            "CROSS_CLAIM_UNSUPPORTED",
+            "CROSS_CLAIM_UNSUPPORTED",
+            "CROSS_FEATURE_UNDECLARED_BOTH",
+            "CROSS_FEATURE_UNDECLARED_BOTH",
+            "CROSS_FEATURE_UNDECLARED_BOTH",
+            "CROSS_CLAIM_UNVERIFIED",
+            "CROSS_CONFORMANCE_OVERCLAIM"
+          ],
+          "ms": 59.9,
+          "sha256": "762129c1757555e0",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 3,
+          "claims_checked": 11,
+          "claims_supported": 1
+        },
+        {
+          "id": "hazard_contradiction",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 92,
+          "errors": 1,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [
+            "CROSS_HAZARD_MISMATCH"
+          ],
+          "ms": 63.4,
+          "sha256": "68dbc744eef451c1",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "hazard_missing_epub",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 89,
+          "errors": 1,
+          "warnings": 1,
+          "infos": 0,
+          "issues": [
+            "META_REQUIRED_MISSING",
+            "CROSS_HAZARD_MISSING_EPUB"
+          ],
+          "ms": 61.5,
+          "sha256": "78b6457a9d7a4af2",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 1,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "epub_bad_meta",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "REVIEW",
+          "score": 91,
+          "errors": 0,
+          "warnings": 3,
+          "infos": 0,
+          "issues": [
+            "META_INVALID_VALUE",
+            "META_HAZARD_TYPO",
+            "CROSS_HAZARD_INCONSISTENT"
+          ],
+          "ms": 65.8,
+          "sha256": "979a01082f729ae1",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "conformance_underclaim",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "REVIEW",
+          "score": 97,
+          "errors": 0,
+          "warnings": 1,
+          "infos": 0,
+          "issues": [
+            "CROSS_CONFORMANCE_UNDERCLAIM"
+          ],
+          "ms": 60.4,
+          "sha256": "297b481584cb0893",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "img_no_alt_overclaim",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 89,
+          "errors": 1,
+          "warnings": 1,
+          "infos": 0,
+          "issues": [
+            "EPUB_CONTENT_IMG_NO_ALT",
+            "CROSS_CLAIM_UNSUPPORTED"
+          ],
+          "ms": 60.4,
+          "sha256": "fa324349d7c41bd3",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 1,
+          "claims_checked": 12,
+          "claims_supported": 7
+        },
+        {
+          "id": "onix_unknown_code",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 92,
+          "errors": 1,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [
+            "ONIX_UNKNOWN_A11Y_CODE"
+          ],
+          "ms": 59.3,
+          "sha256": "4bd5729d8b218d95",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 1,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "onix_bad_hazard",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "BLOCK",
+          "score": 92,
+          "errors": 1,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [
+            "ONIX_INVALID_HAZARD_CODE"
+          ],
+          "ms": 60.4,
+          "sha256": "b4750b3da38b248d",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "onix_empty_summary",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "REVIEW",
+          "score": 94,
+          "errors": 0,
+          "warnings": 2,
+          "infos": 0,
+          "issues": [
+            "ONIX_SUMMARY_EMPTY",
+            "CROSS_SUMMARY_MISSING_ONIX"
+          ],
+          "ms": 59.9,
+          "sha256": "78b3e75fec588268",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        },
+        {
+          "id": "clean_wcag22",
+          "ok": true,
+          "checks": {
+            "verdict": true,
+            "must_issues": true,
+            "must_not_issues": true,
+            "deterministic": true,
+            "exit_code": true
+          },
+          "verdict": "CLEAR",
+          "score": 100,
+          "errors": 0,
+          "warnings": 0,
+          "infos": 0,
+          "issues": [],
+          "ms": 61.3,
+          "sha256": "8ae7b2cd802eff14",
+          "xsd": "valid",
+          "match": "matched",
+          "matrix_rows": 20,
+          "repairs": 0,
+          "claims_checked": 11,
+          "claims_supported": 7
+        }
+      ]
+    },
+    "official": {
+      "total": 4,
+      "pass": 4,
+      "rows": [
+        {
+          "file": "Onix3sample_refnames.xml",
+          "ok": true,
+          "release": "3.1",
+          "format": "reference",
+          "products": 1,
+          "xsd": "valid",
+          "xsd_schema": "ONIX 3.1 BookProduct XSD (reference tags)"
+        },
+        {
+          "file": "Onix3sample_refnames_blockupdate.xml",
+          "ok": true,
+          "release": "3.1",
+          "format": "reference",
+          "products": 1,
+          "xsd": "valid",
+          "xsd_schema": "ONIX 3.1 BookProduct XSD (reference tags)"
+        },
+        {
+          "file": "Onix3sample_shorttags.xml",
+          "ok": true,
+          "release": "3.1",
+          "format": "short",
+          "products": 1,
+          "xsd": "valid",
+          "xsd_schema": "ONIX 3.1 BookProduct XSD (short tag)"
+        },
+        {
+          "file": "Onix3sample_shorttags_blockupdate.xml",
+          "ok": true,
+          "release": "3.1",
+          "format": "short",
+          "products": 1,
+          "xsd": "valid",
+          "xsd_schema": "ONIX 3.1 BookProduct XSD (short tag)"
+        }
+      ]
+    },
+    "real_onix": {
+      "total": 47,
+      "pass": 47,
+      "rows": [
+        {
+          "file": "rua_14726.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "rua_26.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14715.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14716.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14717.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14718.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14719.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14720.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14721.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14722.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14723.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14724.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14725.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14726.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14727.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14728.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14729.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14730.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14731.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14733.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14734.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14735.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14736.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14737.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 3,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14738.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 1,
+          "xsd": "valid"
+        },
+        {
+          "file": "uplo_14739.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_20.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_21.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_22.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_23.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_24.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_25.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 2,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_26.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_27.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_29.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_30.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_31.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_32.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_33.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_34.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_35.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_36.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_37.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_38.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_39.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_41.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 1,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        },
+        {
+          "file": "utsepress_42.xml",
+          "ok": true,
+          "release": "3.0",
+          "format": "reference",
+          "products": 4,
+          "a11y_code_products": 0,
+          "xsd": "valid"
+        }
+      ],
+      "products": 87
+    },
+    "invalid": {
+      "total": 8,
+      "pass": 8,
+      "rows": [
+        {
+          "file": "empty.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_XML_PARSE"
+          ],
+          "xsd": "skipped"
+        },
+        {
+          "file": "invalid_isbn.xml",
+          "ok": true,
+          "verdict": "REVIEW",
+          "issues": [
+            "ONIX_ISBN_INVALID",
+            "CROSS_MATCHED_BY_TITLE"
+          ],
+          "xsd": "valid"
+        },
+        {
+          "file": "not_onix.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_XML_PARSE"
+          ],
+          "xsd": "skipped"
+        },
+        {
+          "file": "ns_tag_mismatch.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_XSD_INVALID"
+          ],
+          "xsd": "invalid"
+        },
+        {
+          "file": "truncated.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_XML_PARSE"
+          ],
+          "xsd": "skipped"
+        },
+        {
+          "file": "unknown_element.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_XSD_INVALID"
+          ],
+          "xsd": "invalid"
+        },
+        {
+          "file": "wrong_release.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_VERSION_UNSUPPORTED",
+            "ONIX_XSD_INVALID"
+          ],
+          "xsd": "invalid"
+        },
+        {
+          "file": "xxe_attempt.xml",
+          "ok": true,
+          "verdict": "BLOCK",
+          "issues": [
+            "ONIX_XML_PARSE"
+          ],
+          "xsd": "invalid"
+        }
+      ]
+    },
+    "real_epub": {
+      "total": 11,
+      "pass": 11,
+      "rows": [
+        {
+          "file": "1342.epub3.images.epub",
+          "ok": true,
+          "title": "Pride and Prejudice",
+          "package_version": "3.0",
+          "xhtml_docs": 8,
+          "xhtml_parsed": 8,
+          "spine_items": 8,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 66,
+          "aria_attrs": 33,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [
+            "9798238013428"
+          ],
+          "match": "matched",
+          "warnings": 0,
+          "ms": 59.4
+        },
+        {
+          "file": "pg_11.epub",
+          "ok": true,
+          "title": "Alice's Adventures in Wonderland",
+          "package_version": "3.0",
+          "xhtml_docs": 15,
+          "xhtml_parsed": 15,
+          "spine_items": 15,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 19,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 48.1
+        },
+        {
+          "file": "pg_1260.epub",
+          "ok": true,
+          "title": "Jane Eyre: An Autobiography",
+          "package_version": "3.0",
+          "xhtml_docs": 57,
+          "xhtml_parsed": 57,
+          "spine_items": 57,
+          "images_total": 28,
+          "images_missing_alt": 14,
+          "headings": 44,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 72.6
+        },
+        {
+          "file": "pg_1661.epub",
+          "ok": true,
+          "title": "The Adventures of Sherlock Holmes",
+          "package_version": "3.0",
+          "xhtml_docs": 15,
+          "xhtml_parsed": 15,
+          "spine_items": 15,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 20,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 55.3
+        },
+        {
+          "file": "pg_174.epub",
+          "ok": true,
+          "title": "The Picture of Dorian Gray",
+          "package_version": "3.0",
+          "xhtml_docs": 24,
+          "xhtml_parsed": 24,
+          "spine_items": 24,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 26,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 54.1
+        },
+        {
+          "file": "pg_219.epub",
+          "ok": true,
+          "title": "Heart of Darkness",
+          "package_version": "3.0",
+          "xhtml_docs": 6,
+          "xhtml_parsed": 6,
+          "spine_items": 6,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 7,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 50.5
+        },
+        {
+          "file": "pg_2701.epub",
+          "ok": true,
+          "title": "Moby Dick; Or, The Whale",
+          "package_version": "3.0",
+          "xhtml_docs": 13,
+          "xhtml_parsed": 13,
+          "spine_items": 13,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 147,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 66.2
+        },
+        {
+          "file": "pg_345.epub",
+          "ok": true,
+          "title": "Dracula",
+          "package_version": "3.0",
+          "xhtml_docs": 33,
+          "xhtml_parsed": 33,
+          "spine_items": 33,
+          "images_total": 1,
+          "images_missing_alt": 0,
+          "headings": 33,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 60.3
+        },
+        {
+          "file": "pg_5200.epub",
+          "ok": true,
+          "title": "Metamorphosis",
+          "package_version": "3.0",
+          "xhtml_docs": 6,
+          "xhtml_parsed": 6,
+          "spine_items": 6,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 8,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 47.9
+        },
+        {
+          "file": "pg_84.epub",
+          "ok": true,
+          "title": "Frankenstein; or, The modern Prometheus",
+          "package_version": "3.0",
+          "xhtml_docs": 32,
+          "xhtml_parsed": 32,
+          "spine_items": 32,
+          "images_total": 0,
+          "images_missing_alt": 0,
+          "headings": 34,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 52.6
+        },
+        {
+          "file": "pg_98.epub",
+          "ok": true,
+          "title": "A Tale of Two Cities",
+          "package_version": "3.0",
+          "xhtml_docs": 64,
+          "xhtml_parsed": 64,
+          "spine_items": 64,
+          "images_total": 32,
+          "images_missing_alt": 16,
+          "headings": 52,
+          "aria_attrs": 0,
+          "toc": true,
+          "page_list": false,
+          "has_media_overlays": false,
+          "isbns": [],
+          "match": "no_match",
+          "warnings": 0,
+          "ms": 90.0
+        }
+      ]
+    },
+    "xsd_oracle": {
+      "total_files": 72,
+      "comparable": 69,
+      "agree": 69,
+      "disagree": [],
+      "rows": [
+        {
+          "path": "official/Onix3sample_refnames.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "official/Onix3sample_refnames_blockupdate.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "official/Onix3sample_shorttags.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "official/Onix3sample_shorttags_blockupdate.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/rua_14726.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/rua_26.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14715.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14716.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14717.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14718.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14719.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14720.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14721.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14722.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14723.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14724.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14725.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14726.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14727.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14728.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14729.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14730.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14731.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14733.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14734.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14735.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14736.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14737.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14738.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/uplo_14739.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_20.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_21.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_22.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_23.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_24.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_25.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_26.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_27.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_29.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_30.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_31.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_32.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_33.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_34.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_35.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_36.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_37.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_38.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_39.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_41.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "real/utsepress_42.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/clean_ref_30.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/clean_ref_30_copy_for_nohazard.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/clean_ref_31.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/clean_short_30.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/clean_short_31.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/conformance_underclaim.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/hazard_flashing.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/img_no_alt_onix.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/onix_bad_hazard.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/onix_empty_summary.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/onix_unknown_code.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/onix_wcag22_clean.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "derived/overclaim_degruyter_style.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "invalid/empty.xml",
+          "engine": "skipped",
+          "xmllint": "skipped",
+          "agree": null,
+          "ok": true
+        },
+        {
+          "path": "invalid/invalid_isbn.xml",
+          "engine": "valid",
+          "xmllint": "valid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "invalid/not_onix.xml",
+          "engine": "skipped",
+          "xmllint": "skipped",
+          "agree": null,
+          "ok": true
+        },
+        {
+          "path": "invalid/ns_tag_mismatch.xml",
+          "engine": "invalid",
+          "xmllint": "invalid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "invalid/truncated.xml",
+          "engine": "skipped",
+          "xmllint": "invalid",
+          "agree": null,
+          "ok": true
+        },
+        {
+          "path": "invalid/unknown_element.xml",
+          "engine": "invalid",
+          "xmllint": "invalid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "invalid/wrong_release.xml",
+          "engine": "invalid",
+          "xmllint": "invalid",
+          "agree": true,
+          "ok": true
+        },
+        {
+          "path": "invalid/xxe_attempt.xml",
+          "engine": "invalid",
+          "xmllint": "invalid",
+          "agree": true,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "pass": true
+}

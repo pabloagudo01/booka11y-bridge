@@ -1,0 +1,15 @@
+{
+  "iterations": 12000,
+  "seed": 424242,
+  "categories": {"onix_mutation": 1715, "epub_mutation": 1715, "both_mutated": 1714, "xml_attack_shapes": 1714, "xsd_json_mutation": 1714, "mixed_and_truncation": 3428},
+  "failures": 0,
+  "first_failure": "",
+  "total_input_bytes": 8783178689,
+  "total_output_bytes": 68827969,
+  "max_output_bytes": 19091,
+  "wall_ms": 84325.6,
+  "audit_ms_sum": 83841.8,
+  "mean_ms": 6.98682,
+  "max_ms": 53.78,
+  "max_onix_mutation_ms": 42.641
+}

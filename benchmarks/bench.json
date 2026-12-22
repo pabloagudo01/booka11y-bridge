@@ -1,0 +1,110 @@
+{
+  "schema": "booka11y-bridge/bench/1.0",
+  "host": "macOS arm64, Apple Silicon, single thread",
+  "cli": "dist/booka11y",
+  "cases": {
+    "clean_pair_ref30": {
+      "reps": 15,
+      "min_ms": 59.31,
+      "median_ms": 59.63,
+      "max_ms": 68.59,
+      "rc": 0,
+      "out_bytes": 10517,
+      "onix_bytes": 4273,
+      "epub_bytes": 582272,
+      "rss_mb": 26.7
+    },
+    "demo_pair_real1342": {
+      "reps": 15,
+      "min_ms": 59.64,
+      "median_ms": 60.2,
+      "max_ms": 61.27,
+      "rc": 1,
+      "out_bytes": 18701,
+      "onix_bytes": 3494,
+      "epub_bytes": 583157,
+      "rss_mb": 26.6
+    },
+    "short_tag_pair_31": {
+      "reps": 10,
+      "min_ms": 59.09,
+      "median_ms": 59.34,
+      "max_ms": 63.7,
+      "rc": 0,
+      "out_bytes": 10508,
+      "onix_bytes": 2561,
+      "epub_bytes": 582272,
+      "rss_mb": 26.9
+    },
+    "largest_real_onix_utsepress_21": {
+      "reps": 5,
+      "min_ms": 65.76,
+      "median_ms": 66.08,
+      "max_ms": 67.67,
+      "rc": 1,
+      "out_bytes": 5984,
+      "onix_bytes": 223289,
+      "epub_bytes": 582272,
+      "rss_mb": 28.2
+    },
+    "largest_real_epub_pg98": {
+      "reps": 5,
+      "min_ms": 85.95,
+      "median_ms": 86.04,
+      "max_ms": 90.15,
+      "rc": 1,
+      "out_bytes": 5725,
+      "onix_bytes": 4273,
+      "epub_bytes": 7922995,
+      "rss_mb": 56.0
+    },
+    "real_pair_1342": {
+      "reps": 5,
+      "min_ms": 60.04,
+      "median_ms": 60.15,
+      "max_ms": 60.38,
+      "rc": 1,
+      "out_bytes": 17559,
+      "onix_bytes": 3494,
+      "epub_bytes": 583157,
+      "rss_mb": 26.7
+    },
+    "clean_pair_no_xsd": {
+      "reps": 15,
+      "min_ms": 20.73,
+      "median_ms": 20.9,
+      "max_ms": 21.96,
+      "rc": 0,
+      "out_bytes": 10729,
+      "rss_mb": 6.2
+    },
+    "corpus_15_pairs_total": {
+      "pairs": 15,
+      "total_ms": 947.9,
+      "mean_ms": 63.2,
+      "rcs": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "browser": {
+    "chrome": "Google Chrome (Playwright, headless)",
+    "load_ms": 1447,
+    "demo_pair_end_to_end_ms": 220,
+    "note": "demo_ms = click-to-rendered in Chrome headless over file://, including libxml2-wasm XSD validation and the WASI reactor audit"
+  }
+}

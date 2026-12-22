@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Header><Sender><SenderName>BookA11y Bridge fixtures</SenderName></Sender><SentDateTime>20261222T120000Z</SentDateTime></Header>
+  <Product>
+    <RecordReference>fixture-clean-ref-30-9798238013428</RecordReference>
+    <NotificationType>03</NotificationType>
+    <RecordSourceType>01</RecordSourceType>
+    <ProductIdentifier><ProductIDType>15</ProductIDType><IDValue>9798238013428</IDValue></ProductIdentifier>
+    <DescriptiveDetail>
+      <ProductComposition>00</ProductComposition>
+      <ProductForm>EB</ProductForm>
+      <ProductFormDetail>E101</ProductFormDetail>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>04</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>81</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>85</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>11</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>13</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>29</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>30</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>32</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>36</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><

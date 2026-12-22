@@ -1,0 +1,519 @@
+{
+  "schema": "booka11y-bridge/oracles/1.0",
+  "epubcheck": "5.4.0",
+  "ace": "1.4.6",
+  "xml_parser": "libxml2 (bundled with EPUBCheck/Ace differ from host libxml2 2.15.4)",
+  "rows": [
+    {
+      "id": "derived/clean",
+      "epub": "corpus/epub/derived/clean.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "CLEAR",
+        "score": 100,
+        "issues": [],
+        "meta_issues": [],
+        "parsed": true,
+        "ms": 134.8
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 0,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {},
+        "rc": 0,
+        "ms": 3988.1,
+        "messages": []
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient",
+            "dcterms:conformsTo"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 3896.4,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "derived/clean_wcag22",
+      "epub": "corpus/epub/derived/clean_wcag22.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "REVIEW",
+        "score": 97,
+        "issues": [
+          "CROSS_CONFORMANCE_UNDERCLAIM"
+        ],
+        "meta_issues": [],
+        "parsed": true,
+        "ms": 77.5
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 0,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {},
+        "rc": 0,
+        "ms": 4108.8,
+        "messages": []
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient",
+            "dcterms:conformsTo"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 2183.1,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "derived/bad_meta",
+      "epub": "corpus/epub/derived/bad_meta.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "REVIEW",
+        "score": 91,
+        "issues": [
+          "META_INVALID_VALUE",
+          "META_HAZARD_TYPO",
+          "CROSS_HAZARD_INCONSISTENT"
+        ],
+        "meta_issues": [
+          "META_INVALID_VALUE",
+          "META_HAZARD_TYPO"
+        ],
+        "parsed": true,
+        "ms": 68.3
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 0,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {},
+        "rc": 0,
+        "ms": 3796.5,
+        "messages": []
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient",
+            "dcterms:conformsTo"
+          ]
+        },
+        "meta_assertion_failures": [
+          {
+            "test": "metadata-accessibilityfeature-invalid",
+            "outcome": "fail",
+            "description": "Value 'superDuperFeature' is invalid for 'schema:accessibilityFeature' metadata"
+          }
+        ],
+        "ms": 2154.9,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "derived/no_hazard",
+      "epub": "corpus/epub/derived/no_hazard.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "BLOCK",
+        "score": 89,
+        "issues": [
+          "META_REQUIRED_MISSING",
+          "CROSS_HAZARD_MISSING_EPUB"
+        ],
+        "meta_issues": [
+          "META_REQUIRED_MISSING"
+        ],
+        "parsed": true,
+        "ms": 70.5
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 0,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {},
+        "rc": 0,
+        "ms": 3830.1,
+        "messages": []
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "schema:accessibilityHazard",
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient",
+            "dcterms:conformsTo"
+          ]
+        },
+        "meta_assertion_failures": [
+          {
+            "test": "metadata-accessibilityhazard",
+            "outcome": "fail",
+            "description": "Ensures a 'schema:accessibilityHazard' metadata is present"
+          }
+        ],
+        "ms": 2053.5,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "derived/img_no_alt",
+      "epub": "corpus/epub/derived/img_no_alt.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "REVIEW",
+        "score": 94,
+        "issues": [
+          "EPUB_CONTENT_IMG_NO_ALT",
+          "CROSS_EPUB_CLAIM_UNSUPPORTED"
+        ],
+        "meta_issues": [],
+        "parsed": true,
+        "ms": 64.9
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 0,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {},
+        "rc": 0,
+        "ms": 3854.4,
+        "messages": []
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient",
+            "dcterms:conformsTo"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 2018.5,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "derived/drift",
+      "epub": "corpus/epub/derived/drift.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "BLOCK",
+        "score": 77,
+        "issues": [
+          "META_CONFORMS_MISSING",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_CONFORMANCE_OVERCLAIM"
+        ],
+        "meta_issues": [
+          "META_CONFORMS_MISSING"
+        ],
+        "parsed": true,
+        "ms": 65.7
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 0,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {},
+        "rc": 0,
+        "ms": 3386.9,
+        "messages": []
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport",
+            "dcterms:conformsTo"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 2039.5,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "real/1342",
+      "epub": "corpus/epub/real/1342.epub3.images.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "BLOCK",
+        "score": 77,
+        "issues": [
+          "META_CONFORMS_MISSING",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+          "CROSS_CONFORMANCE_OVERCLAIM"
+        ],
+        "meta_issues": [
+          "META_CONFORMS_MISSING"
+        ],
+        "parsed": true,
+        "ms": 62.6
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 2,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {
+          "RSC-005": 2
+        },
+        "rc": 1,
+        "ms": 3225.1,
+        "messages": [
+          {
+            "ID": "RSC-005",
+            "severity": "ERROR",
+            "message": "Error al analizar el archivo: el atributo \"aria-label\" no se permite aqu\u00ed; se esperaba atributo \"accesskey\", \"aria-expanded\", \"autocapitalize\", \"autocorrect\", \"autofocus\", \"class\", \"contenteditable\", "
+          },
+          {
+            "ID": "RSC-005",
+            "severity": "ERROR",
+            "message": "Error al analizar el archivo: el atributo \"aria-label\" no se permite aqu\u00ed; se esperaba atributo \"accesskey\", \"autocapitalize\", \"autocorrect\", \"autofocus\", \"class\", \"contenteditable\", \"dir\", \"draggable"
+          }
+        ]
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport",
+            "dcterms:conformsTo"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 2022.7,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "real/pg_11",
+      "epub": "corpus/epub/real/pg_11.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "BLOCK",
+        "score": 89,
+        "issues": [
+          "META_CONFORMS_MISSING",
+          "CROSS_NO_ISBN_MATCH"
+        ],
+        "meta_issues": [
+          "META_CONFORMS_MISSING"
+        ],
+        "parsed": true,
+        "ms": 49.4
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 1,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {
+          "RSC-005": 1
+        },
+        "rc": 1,
+        "ms": 2409.7,
+        "messages": [
+          {
+            "ID": "RSC-005",
+            "severity": "ERROR",
+            "message": "Error al analizar el archivo: el atributo \"aria-label\" no se permite aqu\u00ed; se esperaba atributo \"accesskey\", \"autocapitalize\", \"autocorrect\", \"autofocus\", \"class\", \"contenteditable\", \"dir\", \"draggable"
+          }
+        ]
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport",
+            "dcterms:conformsTo"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 1066.8,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    },
+    {
+      "id": "real/pg_1260",
+      "epub": "corpus/epub/real/pg_1260.epub",
+      "ok": true,
+      "engine": {
+        "verdict": "BLOCK",
+        "score": 86,
+        "issues": [
+          "META_CONFORMS_MISSING",
+          "EPUB_CONTENT_IMG_NO_ALT",
+          "CROSS_NO_ISBN_MATCH"
+        ],
+        "meta_issues": [
+          "META_CONFORMS_MISSING"
+        ],
+        "parsed": true,
+        "ms": 74.2
+      },
+      "epubcheck": {
+        "counts": {
+          "FATAL": 0,
+          "ERROR": 1,
+          "WARNING": 0,
+          "INFO": 0
+        },
+        "error_ids": {
+          "RSC-005": 1
+        },
+        "rc": 1,
+        "ms": 2679.3,
+        "messages": [
+          {
+            "ID": "RSC-005",
+            "severity": "ERROR",
+            "message": "Error al analizar el archivo: el atributo \"aria-label\" no se permite aqu\u00ed; se esperaba atributo \"accesskey\", \"autocapitalize\", \"autocorrect\", \"autofocus\", \"class\", \"contenteditable\", \"dir\", \"draggable"
+          }
+        ]
+      },
+      "ace": {
+        "a11y_metadata": {
+          "missing": [
+            "a11y:certifiedBy",
+            "a11y:certifierCredential",
+            "a11y:certifierReport",
+            "dcterms:conformsTo"
+          ],
+          "empty": [],
+          "present": [
+            "schema:accessMode",
+            "schema:accessibilityFeature",
+            "schema:accessibilityHazard",
+            "schema:accessibilitySummary",
+            "schema:accessModeSufficient"
+          ]
+        },
+        "meta_assertion_failures": [],
+        "ms": 2662.7,
+        "metadata_missing_not_flagged_by_engine": [],
+        "unmapped_ace_failures": []
+      }
+    }
+  ],
+  "pass": true
+}

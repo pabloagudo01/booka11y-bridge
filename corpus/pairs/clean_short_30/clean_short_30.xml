@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXmessage xmlns="http://ns.editeur.org/onix/3.0/short" release="3.0">
+  <header><sender><x298>BookA11y Bridge fixtures</x298></sender><x307>20261222T120000Z</x307></header>
+  <product>
+    <a001>fixture-clean-short-30-9798238013428</a001>
+    <a002>03</a002>
+    <a194>01</a194>
+    <productidentifier><b221>15</b221><b244>9798238013428</b244></productidentifier>
+    <descriptivedetail>
+      <x314>00</x314>
+      <b012>EB</b012>
+      <b333>E101</b333>
+      <productformfeature><b334>09</b334><b335>04</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>81</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>85</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>11</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>13</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>29</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>30</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>32</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>36</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>22</b335></productformfeature>
+      <productformfeature><b334>09</b334><b335>00</b335><b336>This publication may not have complete alternative text descriptions.</b336></productformfeature>
+      <productformfeature><b334>09</b334><b335>90</b335><b336>Fixture Assessor (derived test data)</b336></productformfeature>
+      <productformfeature><b334>09</b334><b335>91</b335><b336>20261222</b336></productformfeature>
+      <productformfeature><b334>12</b334><b335>00</b335></productformfeature>
+      <x416>10</x416>
+      <titledetail><b202>01</b202><titleelement><x409>01</x409><b203>Pride and Prejudice</b203></titleelement></titledetail>
+      <contributor><b034>1</b034><b035>A01</b035><b036>Jane Austen</b036></contributor>
+      <language><b253>01</b253><b252>eng</b252></language>
+    </descriptivedetail>
+    <publishingdetail>
+      <imprint><b079>Fixture Imprint (derived test data)</b079></imprint>
+      <b394>04</b394>
+      <publishingdate><x448>01</x448><b306 dateformat="00">19980601</b306></publishingdate>
+    </publishingdetail>
+    <productsupply>
+      <market><territory><x450>WORLD</x450></territory></market>
+      <supplydetail><supplier><j292>01</j292><j137>Fixture Supplier</j137></supplier><j396>20</j396><j192>01</j192></supplydetail>
+    </productsupply>
+  </product>
+</ONIXmessage>

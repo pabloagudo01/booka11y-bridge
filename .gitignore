@@ -1,0 +1,7 @@
+build-cmake/
+build/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+web_src/.bundle.mjs

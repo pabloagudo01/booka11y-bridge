@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pabloagudo01.github.io/booka11y-bridge/sitemap.xml

@@ -1,0 +1,171 @@
+{
+  "schema": "booka11y-bridge/pairs/1.0",
+  "cases": [
+    {
+      "id": "clean_ref_30",
+      "onix": "onix/derived/clean_ref_30.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "CLEAR",
+      "must_issues": [],
+      "must_not_issues": [
+        "CROSS_CLAIM_UNSUPPORTED",
+        "META_REQUIRED_MISSING"
+      ]
+    },
+    {
+      "id": "clean_short_30",
+      "onix": "onix/derived/clean_short_30.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "CLEAR",
+      "must_issues": [],
+      "must_not_issues": [
+        "CROSS_CLAIM_UNSUPPORTED",
+        "ONIX_XML_PARSE"
+      ]
+    },
+    {
+      "id": "clean_ref_31",
+      "onix": "onix/derived/clean_ref_31.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "CLEAR",
+      "must_issues": [],
+      "must_not_issues": [
+        "CROSS_CLAIM_UNSUPPORTED"
+      ]
+    },
+    {
+      "id": "clean_short_31",
+      "onix": "onix/derived/clean_short_31.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "CLEAR",
+      "must_issues": [],
+      "must_not_issues": [
+        "ONIX_XSD_INVALID"
+      ]
+    },
+    {
+      "id": "drift_clean_onix_real_epub",
+      "onix": "onix/derived/clean_ref_30.xml",
+      "epub": "epub/real/1342.epub3.images.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "META_CONFORMS_MISSING",
+        "CROSS_CONFORMANCE_OVERCLAIM",
+        "CROSS_FEATURE_UNDECLARED_IN_EPUB"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "overclaim_degruyter_style",
+      "onix": "onix/derived/overclaim_degruyter_style.xml",
+      "epub": "epub/real/1342.epub3.images.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "CROSS_CLAIM_UNSUPPORTED",
+        "CROSS_CONFORMANCE_OVERCLAIM",
+        "ONIX_CONFORMANCE_WITHOUT_CERTIFIER"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "hazard_contradiction",
+      "onix": "onix/derived/hazard_flashing.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "CROSS_HAZARD_MISMATCH"
+      ],
+      "must_not_issues": [
+        "CROSS_HAZARD_MISSING_ONIX"
+      ]
+    },
+    {
+      "id": "hazard_missing_epub",
+      "onix": "onix/derived/clean_ref_30_copy_for_nohazard.xml",
+      "epub": "epub/derived/no_hazard.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "CROSS_HAZARD_MISSING_EPUB",
+        "META_REQUIRED_MISSING"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "epub_bad_meta",
+      "onix": "onix/derived/clean_ref_30.xml",
+      "epub": "epub/derived/bad_meta.epub",
+      "expect_verdict": "REVIEW",
+      "must_issues": [
+        "META_HAZARD_TYPO",
+        "META_INVALID_VALUE",
+        "CROSS_HAZARD_INCONSISTENT"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "conformance_underclaim",
+      "onix": "onix/derived/conformance_underclaim.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "REVIEW",
+      "must_issues": [
+        "CROSS_CONFORMANCE_UNDERCLAIM"
+      ],
+      "must_not_issues": [
+        "CROSS_CONFORMANCE_OVERCLAIM"
+      ]
+    },
+    {
+      "id": "img_no_alt_overclaim",
+      "onix": "onix/derived/img_no_alt_onix.xml",
+      "epub": "epub/derived/img_no_alt.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "EPUB_CONTENT_IMG_NO_ALT",
+        "CROSS_CLAIM_UNSUPPORTED"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "onix_unknown_code",
+      "onix": "onix/derived/onix_unknown_code.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "ONIX_UNKNOWN_A11Y_CODE"
+      ],
+      "must_not_issues": [
+        "ONIX_XSD_INVALID"
+      ]
+    },
+    {
+      "id": "onix_bad_hazard",
+      "onix": "onix/derived/onix_bad_hazard.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "BLOCK",
+      "must_issues": [
+        "ONIX_INVALID_HAZARD_CODE"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "onix_empty_summary",
+      "onix": "onix/derived/onix_empty_summary.xml",
+      "epub": "epub/derived/clean.epub",
+      "expect_verdict": "REVIEW",
+      "must_issues": [
+        "ONIX_SUMMARY_EMPTY"
+      ],
+      "must_not_issues": []
+    },
+    {
+      "id": "clean_wcag22",
+      "onix": "onix/derived/onix_wcag22_clean.xml",
+      "epub": "epub/derived/clean_wcag22.epub",
+      "expect_verdict": "CLEAR",
+      "must_issues": [],
+      "must_not_issues": [
+        "CROSS_CONFORMANCE_OVERCLAIM"
+      ]
+    }
+  ]
+}

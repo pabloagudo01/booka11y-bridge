@@ -1,0 +1,163 @@
+{
+  "fixtures": [
+    {
+      "fixture": "content_bomb",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 49.2,
+      "issues": [
+        "META_REQUIRED_MISSING",
+        "META_RECOMMENDED_MISSING",
+        "META_CONFORMS_MISSING",
+        "EPUB_CONTENT_WARNING",
+        "EPUB_CONTENT_NAV_TOC_MISSING",
+        "CROSS_NO_ISBN_MATCH"
+      ],
+      "note": "META_REQUIRED_MISSING;META_RECOMMENDED_MISSING;META_CONFORMS_MISSING;EPUB_CONTENT_WARNING;EPUB_CONTENT_NAV_TOC_MISSING;CROSS_NO_ISBN_MATCH"
+    },
+    {
+      "fixture": "opf_bomb",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 43.2,
+      "issues": [
+        "EPUB_PACKAGE_INVALID"
+      ],
+      "note": "package document OEBPS/content.opf: entry exceeds size limit"
+    },
+    {
+      "fixture": "ratio_bomb",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 42.8,
+      "issues": [
+        "META_REQUIRED_MISSING",
+        "META_RECOMMENDED_MISSING",
+        "META_CONFORMS_MISSING",
+        "EPUB_CONTENT_WARNING",
+        "EPUB_CONTENT_NAV_TOC_MISSING",
+        "CROSS_NO_ISBN_MATCH"
+      ],
+      "note": "META_REQUIRED_MISSING;META_RECOMMENDED_MISSING;META_CONFORMS_MISSING;EPUB_CONTENT_WARNING;EPUB_CONTENT_NAV_TOC_MISSING;CROSS_NO_ISBN_MATCH"
+    },
+    {
+      "fixture": "too_many_entries",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 45.3,
+      "issues": [
+        "EPUB_PACKAGE_INVALID"
+      ],
+      "note": "ZIP archive has too many entries"
+    },
+    {
+      "fixture": "path_traversal",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 42.8,
+      "issues": [
+        "META_REQUIRED_MISSING",
+        "META_RECOMMENDED_MISSING",
+        "META_CONFORMS_MISSING",
+        "EPUB_CONTENT_WARNING",
+        "EPUB_CONTENT_NAV_TOC_MISSING",
+        "EPUB_CONTENT_LANG_MISSING",
+        "CROSS_NO_ISBN_MATCH"
+      ],
+      "note": "no files written outside archive"
+    },
+    {
+      "fixture": "truncated",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 44.1,
+      "issues": [
+        "EPUB_PACKAGE_INVALID"
+      ],
+      "note": "not a valid ZIP archive (central directory could not be read)"
+    },
+    {
+      "fixture": "random_bytes",
+      "ok": true,
+      "verdict": "BLOCK",
+      "ms": 43.1,
+      "issues": [
+        "EPUB_PACKAGE_INVALID"
+      ],
+      "note": "not a valid ZIP archive (central directory could not be read)"
+    }
+  ],
+  "cli": [
+    {
+      "name": "version",
+      "ok": true,
+      "note": "booka11y 1.0.0 (engine 1.0.0)"
+    },
+    {
+      "name": "rules_catalogue",
+      "ok": true,
+      "note": "53 rules"
+    },
+    {
+      "name": "no_args_exit_2",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "missing_file_exit_2",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "bad_format_exit_2",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "exit_0_on_clear",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "exit_1_on_block",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "portfolio_4_audits",
+      "ok": true,
+      "note": "4 audits"
+    },
+    {
+      "name": "pretty_and_out_file",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "format_csv",
+      "ok": true,
+      "note": "6833 bytes"
+    },
+    {
+      "name": "format_sarif",
+      "ok": true,
+      "note": "12311 bytes"
+    },
+    {
+      "name": "format_html",
+      "ok": true,
+      "note": "17534 bytes"
+    },
+    {
+      "name": "no_xsd_reports_not_run",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "xsd_json_bridge_invalid",
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "pass": true
+}

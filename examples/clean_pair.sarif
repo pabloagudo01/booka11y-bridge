@@ -1,0 +1,1 @@
+{"$schema":"https://json.schemastore.org/sarif-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"BookA11y Bridge","semanticVersion":"1.0.0","informationUri":"https://github.com/pabloagudo01/booka11y-bridge","rules":[]}},"results":[]}]}

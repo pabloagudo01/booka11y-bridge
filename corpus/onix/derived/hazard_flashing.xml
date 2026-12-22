@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Header><Sender><SenderName>BookA11y Bridge fixtures</SenderName></Sender><SentDateTime>20261222T120000Z</SentDateTime></Header>
+  <Product>
+    <RecordReference>fixture-hazard-flashing-9798238013428</RecordReference>
+    <NotificationType>03</NotificationType>
+    <RecordSourceType>01</RecordSourceType>
+    <ProductIdentifier><ProductIDType>15</ProductIDType><IDValue>9798238013428</IDValue></ProductIdentifier>
+    <DescriptiveDetail>
+      <ProductComposition>00</ProductComposition>
+      <ProductForm>EB</ProductForm>
+      <ProductFormDetail>E101</ProductFormDetail>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>04</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>81</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>85</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>11</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>13</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>29</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>30</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>32</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>36</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>22</ProductFormFeatureValue></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>00</ProductFormFeatureValue><ProductFormFeatureDescription>This publication may not have complete alternative text descriptions.</ProductFormFeatureDescription></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>90</ProductFormFeatureValue><ProductFormFeatureDescription>Fixture Assessor (derived test data)</ProductFormFeatureDescription></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>09</ProductFormFeatureType><ProductFormFeatureValue>91</ProductFormFeatureValue><ProductFormFeatureDescription>20261222</ProductFormFeatureDescription></ProductFormFeature>
+      <ProductFormFeature><ProductFormFeatureType>12</ProductFormFeatureType><ProductFormFeatureValue>13</ProductFormFeatureValue></ProductFormFeature>
+      <PrimaryContentType>10</PrimaryContentType>
+      <TitleDetail><TitleType>01</TitleType><TitleElement><TitleElementLevel>01</TitleElementLevel><TitleText>Pride and Prejudice</TitleText></TitleElement></TitleDetail>
+      <Contributor><SequenceNumber>1</SequenceNumber><ContributorRole>A01</ContributorRole><PersonName>Jane Austen</PersonName></Contributor>
+      <Language><LanguageRole>01</LanguageRole><LanguageCode>eng</LanguageCode></Language>
+    </DescriptiveDetail>
+    <PublishingDetail>
+      <Imprint><ImprintName>Fixture Imprint (derived test data)</ImprintName></Imprint>
+      <PublishingStatus>04</PublishingStatus>
+      <PublishingDate><PublishingDateRole>01</PublishingDateRole><Date dateformat="00">19980601</Date></PublishingDate>
+    </PublishingDetail>
+    <ProductSupply>
+      <Market><Territory><RegionsIncluded>WORLD</RegionsIncluded></Territory></Market>
+      <SupplyDetail><Supplier><SupplierRole>01</SupplierRole><SupplierName>Fixture Supplier</SupplierName></Supplier><ProductAvailability>20</ProductAvailability><UnpricedItemType>01</UnpricedItemType></SupplyDetail>
+    </ProductSupply>
+  </Product>
+</ONIXMessage>

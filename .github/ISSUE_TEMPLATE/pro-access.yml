@@ -1,0 +1,42 @@
+name: Pro access request
+description: Request BookA11y Bridge Pro (CI gate, policy thresholds, baselines, portfolio rules, priority support)
+title: "Pro access request"
+labels: ["pro-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in BookA11y Bridge Pro. BookA11y Bridge is a local ONIX 3.0/3.1 ↔ EPUB 3 accessibility cross-audit preflight; it does not validate the OCF container (e.g. mimetype) and does not replace EPUBCheck, DAISY Ace or legal certification.
+        Do not include confidential titles, customer names, or private contact details in this public issue.
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Requested scope
+      options:
+        - CI gate with policy thresholds and baseline regression diffs
+        - Portfolio rules per imprint / collection
+        - Saved baselines and private rule toggles
+        - Custom crosswalk packs
+        - Priority support
+        - Other (describe below)
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: Organization or project (optional)
+      description: Public name only; no personal contact data.
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Workflow and use case
+      description: Describe your ONIX/EPUB pipeline, expected volume, and which outputs you need. Keep it free of confidential data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: limits
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand BookA11y Bridge is a preflight cross-audit, not EPUBCheck/Ace and not legal certification, and that it does not validate the OCF container (e.g. mimetype).
+          required: true

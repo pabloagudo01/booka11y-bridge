@@ -1,0 +1,324 @@
+{
+  "schema": "booka11y-bridge/rules/1.0",
+  "ruleset": "2026-12-22",
+  "rules": [
+    {
+      "id": "ONIX_XML_PARSE",
+      "severity": "error",
+      "area": "onix",
+      "title": "ONIX message is not well-formed XML"
+    },
+    {
+      "id": "ONIX_VERSION_UNSUPPORTED",
+      "severity": "error",
+      "area": "onix",
+      "title": "Unsupported ONIX release"
+    },
+    {
+      "id": "ONIX_NO_PRODUCTS",
+      "severity": "error",
+      "area": "onix",
+      "title": "ONIX message contains no Product"
+    },
+    {
+      "id": "ONIX_XSD_INVALID",
+      "severity": "error",
+      "area": "onix",
+      "title": "ONIX message fails XSD validation"
+    },
+    {
+      "id": "ONIX_XSD_SKIPPED",
+      "severity": "warning",
+      "area": "onix",
+      "title": "XSD validation skipped for unknown namespace"
+    },
+    {
+      "id": "ONIX_XSD_NOT_RUN",
+      "severity": "info",
+      "area": "onix",
+      "title": "XSD validation not run"
+    },
+    {
+      "id": "ONIX_NO_A11Y_CODE",
+      "severity": "warning",
+      "area": "onix",
+      "title": "ONIX product lacks List 196 accessibility metadata"
+    },
+    {
+      "id": "ONIX_UNKNOWN_A11Y_CODE",
+      "severity": "error",
+      "area": "onix",
+      "title": "Unknown List 196 code"
+    },
+    {
+      "id": "ONIX_INVALID_HAZARD_CODE",
+      "severity": "error",
+      "area": "onix",
+      "title": "Type 12 value is not an accessibility hazard code"
+    },
+    {
+      "id": "ONIX_CONFORMANCE_WITHOUT_CERTIFIER",
+      "severity": "warning",
+      "area": "onix",
+      "title": "Conformance claim has no certifier (code 90)"
+    },
+    {
+      "id": "ONIX_CONFORMANCE_WITHOUT_DATE",
+      "severity": "info",
+      "area": "onix",
+      "title": "Conformance claim has no assessment date (code 91)"
+    },
+    {
+      "id": "ONIX_EAA_EXCEPTION_CONFLICT",
+      "severity": "warning",
+      "area": "onix",
+      "title": "EAA exception combined with conformance claim"
+    },
+    {
+      "id": "ONIX_DUPLICATE_FEATURE",
+      "severity": "info",
+      "area": "onix",
+      "title": "Duplicate List 196 code"
+    },
+    {
+      "id": "ONIX_ISBN_INVALID",
+      "severity": "warning",
+      "area": "onix",
+      "title": "ISBN checksum/length failure"
+    },
+    {
+      "id": "ONIX_SUMMARY_EMPTY",
+      "severity": "warning",
+      "area": "onix",
+      "title": "List 196 code 00 without description"
+    },
+    {
+      "id": "ONIX_PDF_CONFORMANCE_ON_EPUB",
+      "severity": "warning",
+      "area": "onix",
+      "title": "PDF/UA code on an EPUB product"
+    },
+    {
+      "id": "EPUB_PACKAGE_INVALID",
+      "severity": "error",
+      "area": "epub",
+      "title": "EPUB container could not be analysed"
+    },
+    {
+      "id": "EPUB_VERSION_UNSUPPORTED",
+      "severity": "warning",
+      "area": "epub",
+      "title": "EPUB package version is not 3.x"
+    },
+    {
+      "id": "META_REQUIRED_MISSING",
+      "severity": "error",
+      "area": "epub",
+      "title": "Required EPUB accessibility metadata missing"
+    },
+    {
+      "id": "META_RECOMMENDED_MISSING",
+      "severity": "info",
+      "area": "epub",
+      "title": "Recommended EPUB accessibility metadata missing"
+    },
+    {
+      "id": "META_INVALID_VALUE",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Accessibility metadata value outside vocabulary"
+    },
+    {
+      "id": "META_HAZARD_TYPO",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Misspelled accessibility hazard value"
+    },
+    {
+      "id": "META_DUPLICATE_CONFLICT",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Conflicting 'none' and specific values"
+    },
+    {
+      "id": "META_DISCOURAGED",
+      "severity": "info",
+      "area": "epub",
+      "title": "Discouraged accessibilityAPI/Control properties"
+    },
+    {
+      "id": "META_CERTIFIER_INCOMPLETE",
+      "severity": "info",
+      "area": "epub",
+      "title": "CertifiedBy without credential or report"
+    },
+    {
+      "id": "META_CONFORMS_MISSING",
+      "severity": "warning",
+      "area": "epub",
+      "title": "No dcterms:conformsTo statement"
+    },
+    {
+      "id": "META_CONFORMS_UNRECOGNIZED",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Unrecognised dcterms:conformsTo"
+    },
+    {
+      "id": "EPUB_CONTENT_WARNING",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Some content documents could not be read"
+    },
+    {
+      "id": "EPUB_CONTENT_IMG_NO_ALT",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Images without alt text in spine content"
+    },
+    {
+      "id": "EPUB_CONTENT_NAV_MISSING",
+      "severity": "warning",
+      "area": "epub",
+      "title": "EPUB 3 nav document missing"
+    },
+    {
+      "id": "EPUB_CONTENT_NAV_TOC_MISSING",
+      "severity": "warning",
+      "area": "epub",
+      "title": "Nav document has no toc"
+    },
+    {
+      "id": "EPUB_CONTENT_LANG_MISSING",
+      "severity": "info",
+      "area": "epub",
+      "title": "Not every content document declares a language"
+    },
+    {
+      "id": "CROSS_MATCH_AMBIGUOUS",
+      "severity": "info",
+      "area": "cross",
+      "title": "Several ONIX products share the EPUB ISBN"
+    },
+    {
+      "id": "CROSS_MATCHED_BY_TITLE",
+      "severity": "info",
+      "area": "cross",
+      "title": "Matched by title only"
+    },
+    {
+      "id": "CROSS_NO_ISBN_MATCH",
+      "severity": "error",
+      "area": "cross",
+      "title": "ONIX and EPUB do not describe the same product"
+    },
+    {
+      "id": "CROSS_CLAIM_UNSUPPORTED",
+      "severity": "error",
+      "area": "cross",
+      "title": "ONIX feature claim contradicted by EPUB content"
+    },
+    {
+      "id": "CROSS_CLAIM_PARTIAL",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX feature claim only partially supported"
+    },
+    {
+      "id": "CROSS_FEATURE_UNDECLARED_IN_EPUB",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX claim supported by content but missing from EPUB metadata"
+    },
+    {
+      "id": "CROSS_FEATURE_UNDECLARED",
+      "severity": "warning",
+      "area": "cross",
+      "title": "EPUB feature not reflected in ONIX"
+    },
+    {
+      "id": "CROSS_EPUB_CLAIM_UNSUPPORTED",
+      "severity": "warning",
+      "area": "cross",
+      "title": "EPUB metadata claims feature unsupported by content"
+    },
+    {
+      "id": "CROSS_FEATURE_UNDECLARED_BOTH",
+      "severity": "info",
+      "area": "cross",
+      "title": "Feature observed but declared in neither file"
+    },
+    {
+      "id": "CROSS_CLAIM_UNVERIFIED",
+      "severity": "info",
+      "area": "cross",
+      "title": "ONIX claims not verifiable from the package"
+    },
+    {
+      "id": "CROSS_CONFORMANCE_UNDECLARED",
+      "severity": "info",
+      "area": "cross",
+      "title": "No conformance profile declared"
+    },
+    {
+      "id": "CROSS_CONFORMANCE_OVERCLAIM",
+      "severity": "error",
+      "area": "cross",
+      "title": "ONIX conformance overstates EPUB declaration"
+    },
+    {
+      "id": "CROSS_CONFORMANCE_MISSING_ONIX",
+      "severity": "warning",
+      "area": "cross",
+      "title": "EPUB conformance missing from ONIX"
+    },
+    {
+      "id": "CROSS_CONFORMANCE_UNDERCLAIM",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX conformance understates EPUB declaration"
+    },
+    {
+      "id": "CROSS_INACCESSIBLE_CONFLICT",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX 'inaccessible' combined with EPUB conformance"
+    },
+    {
+      "id": "CROSS_HAZARD_MISSING_ONIX",
+      "severity": "warning",
+      "area": "cross",
+      "title": "No ONIX hazard metadata"
+    },
+    {
+      "id": "CROSS_HAZARD_MISSING_EPUB",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX hazards missing from EPUB"
+    },
+    {
+      "id": "CROSS_HAZARD_MISMATCH",
+      "severity": "error",
+      "area": "cross",
+      "title": "ONIX and EPUB hazards contradict"
+    },
+    {
+      "id": "CROSS_HAZARD_INCONSISTENT",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX and EPUB hazards differ in certainty"
+    },
+    {
+      "id": "CROSS_SUMMARY_MISSING_ONIX",
+      "severity": "warning",
+      "area": "cross",
+      "title": "EPUB accessibility summary missing from ONIX"
+    },
+    {
+      "id": "CROSS_SUMMARY_MISSING_EPUB",
+      "severity": "warning",
+      "area": "cross",
+      "title": "ONIX accessibility summary missing from EPUB"
+    }
+  ]
+}

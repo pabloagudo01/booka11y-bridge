@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "site_url": "https://pabloagudo01.github.io/booka11y-bridge",
+  "repo_url": "https://github.com/pabloagudo01/booka11y-bridge",
+  "pro_url": "https://github.com/pabloagudo01/booka11y-bridge/issues/new?labels=pro-access&title=Pro%20access%20request",
+  "assets": {
+    "index.html": 28043,
+    "app.js": 3561362,
+    "styles.css": 28095,
+    "app.js.gz": 2114646,
+    "index.html.gz": 8365,
+    "styles.css.gz": 6065,
+    "total_raw": 3617500,
+    "total_gz": 2129076
+  },
+  "schemas": {
+    "onix30-ref": {
+      "label": "ONIX 3.0 BookProduct XSD (reference tags)",
+      "inlined_bytes": 1953111,
+      "embedded_b64gz_bytes": 299484
+    },
+    "onix30-short": {
+      "label": "ONIX 3.0 BookProduct XSD (short tag)",
+      "inlined_bytes": 1942022,
+      "embedded_b64gz_bytes": 298700
+    },
+    "onix31-ref": {
+      "label": "ONIX 3.1 BookProduct XSD (reference tags)",
+      "inlined_bytes": 1999263,
+      "embedded_b64gz_bytes": 311032
+    },
+    "onix31-short": {
+      "label": "ONIX 3.1 BookProduct XSD (short tag)",
+      "inlined_bytes": 1987763,
+      "embedded_b64gz_bytes": 310544
+    }
+  },
+  "engine_reactor_bytes": 589720,
+  "engine_reactor_sha256_prefix": "1cc10cbc80f66be0",
+  "demo_epub_bytes": 583157
+}

@@ -1,0 +1,101 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxml2-dev cmake g++
+      - run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-cmake -j2
+      - run: ./build-cmake/booka11y version
+      - run: install -m755 build-cmake/booka11y dist/booka11y-linux-x64
+      - uses: actions/upload-artifact@v4
+        with: {name: booka11y-linux-x64, path: dist/booka11y-linux-x64}
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew list libxml2 >/dev/null 2>&1 || brew install libxml2
+      - run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release -DLIBXML2_PREFIX="$(brew --prefix libxml2)" -DCMAKE_C_COMPILER="$(brew --prefix llvm)/bin/clang" -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++"
+      - run: cmake --build build-cmake -j2
+      - run: ./build-cmake/booka11y version
+      - run: install -m755 build-cmake/booka11y dist/booka11y-macos-arm64
+      - uses: actions/upload-artifact@v4
+        with: {name: booka11y-macos-arm64, path: dist/booka11y-macos-arm64}
+
+  windows:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-libxml2
+      - run: cmake -S . -B build-cmake -G "MSYS Makefiles" -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release -DLIBXML2_PREFIX=/mingw64
+      - run: cmake --build build-cmake -j2
+      - run: ./build-cmake/booka11y.exe version
+      - run: cp build-cmake/booka11y.exe dist/booka11y-windows-x64.exe
+      - uses: actions/upload-artifact@v4
+        with: {name: booka11y-windows-x64.exe, path: dist/booka11y-windows-x64.exe}
+
+  wasm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang libxml2-dev cmake
+      - run: |
+          curl -fsSL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz -o /tmp/wasi.tar.gz
+          sudo mkdir -p /opt/wasi-sdk && sudo tar -xzf /tmp/wasi.tar.gz -C /opt/wasi-sdk --strip-components=1
+      - run: |
+          cmake -S . -B build-cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DLIBXML2_PREFIX=/usr -DWASI_SDK=/opt/wasi-sdk -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-cmake -j2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wasm-artifacts
+          path: |
+            build-cmake/wasm/booka11y.wasm
+            build-cmake/wasm/booka11y_reactor.wasm
+
+  publish:
+    needs: [linux, macos, windows, wasm]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: artifacts}
+      - name: Collect assets and write SHA256SUMS
+        run: |
+          mkdir -p release-assets
+          cp artifacts/booka11y-linux-x64/booka11y-linux-x64 release-assets/
+          cp artifacts/booka11y-macos-arm64/booka11y-macos-arm64 release-assets/
+          cp artifacts/booka11y-windows-x64.exe/booka11y-windows-x64.exe release-assets/
+          cp artifacts/wasm-artifacts/booka11y.wasm artifacts/wasm-artifacts/booka11y_reactor.wasm release-assets/
+          cp web/app.js release-assets/app.js
+          (cd release-assets && shasum -a 256 * > SHA256SUMS && cat SHA256SUMS)
+      - name: Publish GitHub Release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME:-v1.0.0}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* --title "BookA11y Bridge 1.0.0" --notes "BookA11y Bridge 1.0.0 — local, zero-upload ONIX 3.0/3.1 ↔ EPUB 3 accessibility cross-audit. Assets: native CLI for Linux x64, Windows x64 and macOS arm64; WASI CLI and browser reactor; web bundle; SHA256SUMS. Honest limits: does not validate the OCF container (e.g. mimetype) and does not replace EPUBCheck, DAISY Ace or legal certification. Live web app: https://pabloagudo01.github.io/booka11y-bridge/"
+          fi
