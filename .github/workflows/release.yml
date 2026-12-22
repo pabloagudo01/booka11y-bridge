@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: brew list libxml2 >/dev/null 2>&1 || brew install libxml2
-      - run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release -DLIBXML2_PREFIX="$(brew --prefix libxml2)" -DCMAKE_C_COMPILER="$(brew --prefix llvm)/bin/clang" -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++"
+      - run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release -DLIBXML2_PREFIX="$(brew --prefix libxml2)"
       - run: cmake --build build-cmake -j2
       - run: ./build-cmake/booka11y version
       - run: install -m755 build-cmake/booka11y dist/booka11y-macos-arm64
@@ -48,7 +48,8 @@ jobs:
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-cmake
             mingw-w64-x86_64-libxml2
-      - run: cmake -S . -B build-cmake -G "MSYS Makefiles" -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release -DLIBXML2_PREFIX=/mingw64
+            make
+      - run: cmake -S . -B build-cmake -G "MSYS Makefiles" -DBOOKA11Y_BUILD_WASM=OFF -DCMAKE_BUILD_TYPE=Release -DLIBXML2_PREFIX=/mingw64 -DCMAKE_PREFIX_PATH=/mingw64
       - run: cmake --build build-cmake -j2
       - run: ./build-cmake/booka11y.exe version
       - run: cp build-cmake/booka11y.exe dist/booka11y-windows-x64.exe

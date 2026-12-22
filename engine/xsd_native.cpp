@@ -20,7 +20,11 @@ struct Collector {
   std::vector<std::pair<int, std::string>> errors;
 };
 
+#if LIBXML_VERSION >= 21200
 void structured_err(void* ctx, const xmlError* err) {
+#else
+void structured_err(void* ctx, xmlErrorPtr err) {
+#endif
   auto* c = static_cast<Collector*>(ctx);
   if (!c || !err) return;
   std::string msg = err->message ? std::string(err->message) : std::string("schema validation error");

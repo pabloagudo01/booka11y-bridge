@@ -248,6 +248,18 @@ std::string csv_report(const std::vector<Run>& runs, const std::vector<JValue>& 
     }
     if (rows == 0) o += pre + "NONE,pass,,No findings,,,\n";
   }
+  for (const auto& d : docs) {
+    const JValue* lim = d.get("limits");
+    if (lim && lim->type == JValue::Arr) {
+      for (const auto& l : lim->arr)
+        if (l.type == JValue::Str) {
+          std::string t = l.str;
+          for (auto& ch : t) if (ch == '\n' || ch == '\r') ch = ' ';
+          o += "# limits: " + t + "\n";
+        }
+      break;
+    }
+  }
   return o;
 }
 

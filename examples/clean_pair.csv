@@ -1,2 +1,10 @@
 audit,onix_file,epub_file,verdict,score,errors,warnings,infos,issue_id,severity,area,title,detail,suggestion
 0,examples/inputs/clean_ref_30.xml,examples/inputs/clean.epub,CLEAR,100,0,0,0,NONE,pass,,No findings,,,
+# limits: EAA preflight only: this audit is not EPUBCheck, not Ace, not a legal accessibility certification and not a substitute for manual assistive-technology testing.
+# limits: Does not validate the OCF container (for example the mimetype entry or the full container.xml/OCF structure); it only reads what it needs to locate the OPF. It does not replace EPUBCheck, DAISY Ace or legal certification.
+# limits: XSD validation covers ONIX 3.0.8 and 3.1.3 BookProduct messages (reference and short tag) and is executed by libxml2; the cross-audit itself works on the parsed ONIX message.
+# limits: EPUB content observation covers spine XHTML documents: img alt text, headings, MathML, nav toc/landmarks/page-list, pagebreak markers, ARIA attributes, SMIL media overlays, audio/video items, fixed-layout and viewport settings.
+# limits: Absence of a feature is only asserted when every spine content document parsed cleanly; unparseable documents downgrade absence claims to 'not verified'.
+# limits: Non-observable claims (extended descriptions, contrast, TTS hinting, transcripts, audio descriptions, math descriptions and similar) are compared as metadata declarations only and reported as unverified.
+# limits: ONIX accessibility features carried outside List 196 / ProductFormFeatureType 09 and hazards carried outside type 12 / List 143 are not cross-checked.
+# limits: Repair snippets are generated only from verified observed facts or by aligning one file to an explicit statement in the other; every snippet must be reviewed before publication.

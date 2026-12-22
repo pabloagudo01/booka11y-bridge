@@ -54,7 +54,7 @@ jobs:
           brew list libxml2 >/dev/null 2>&1 || brew install libxml2
           echo "LIBXML2_PREFIX=$(brew --prefix libxml2)" >> "$GITHUB_ENV"
       - name: Configure
-        run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DLIBXML2_PREFIX="$(brew --prefix libxml2)" -DCMAKE_C_COMPILER="$(brew --prefix llvm)/bin/clang" -DCMAKE_CXX_COMPILER="$(brew --prefix llvm)/bin/clang++"
+        run: cmake -S . -B build-cmake -DBOOKA11Y_BUILD_WASM=OFF -DLIBXML2_PREFIX="$(brew --prefix libxml2)"
       - name: Build
         run: cmake --build build-cmake -j2
       - name: CLI smoke (CLEAR = exit 0, BLOCK = exit 1)
@@ -95,8 +95,9 @@ jobs:
             mingw-w64-x86_64-cmake
             mingw-w64-x86_64-libxml2
             mingw-w64-x86_64-python
+            make
       - name: Configure
-        run: cmake -S . -B build-cmake -G "MSYS Makefiles" -DBOOKA11Y_BUILD_WASM=OFF -DLIBXML2_PREFIX=/mingw64
+        run: cmake -S . -B build-cmake -G "MSYS Makefiles" -DBOOKA11Y_BUILD_WASM=OFF -DLIBXML2_PREFIX=/mingw64 -DCMAKE_PREFIX_PATH=/mingw64
       - name: Build
         run: cmake --build build-cmake -j2
       - name: CLI smoke (CLEAR = exit 0, BLOCK = exit 1)
@@ -130,11 +131,15 @@ jobs:
           ls -l build-cmake/wasm/booka11y.wasm build-cmake/wasm/booka11y_reactor.wasm
       - name: WASM reactor sanity (Node)
         run: node tests/ci_wasm_smoke.mjs build-cmake/wasm/booka11y_reactor.wasm
-      - name: Native vs WASM parity (WASI CLI via wasmtime if present, else reactor smoke covers ABI)
+      - name: Hygiene check on shipped WASM binaries
         run: |
+          strings build-cmake/wasm/booka11y.wasm | grep -q 'github.com/pabloagudo01/booka11y-bridge'
+          BAD1="your-""org"
+          BAD2="booka11y-bridge.""example"
           for f in build-cmake/wasm/booka11y.wasm build-cmake/wasm/booka11y_reactor.wasm; do
-            strings "$f" | grep -q 'github.com/pabloagudo01/booka11y-bridge' || { echo "missing published URL in $f"; exit 1; }
+            if strings "$f" | grep -qE "${BAD1}|${BAD2}|mailto:"; then echo "placeholder leaked in $f"; exit 1; fi
           done
+          echo "WASM hygiene ok"
 
   web:
     name: Web static checks

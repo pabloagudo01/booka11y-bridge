@@ -466,6 +466,14 @@ function buildCsv() {
       }
     }
   });
+  const limSeen = new Set();
+  for (const a of state.audits) {
+    if (!a.report || !Array.isArray(a.report.limits)) continue;
+    for (const l of a.report.limits) {
+      const t = String(l).replace(/[\r\n]+/g, ' ');
+      if (!limSeen.has(t)) { limSeen.add(t); lines.push('# limits: ' + t); }
+    }
+  }
   return lines.join('\n') + '\n';
 }
 
@@ -488,7 +496,7 @@ function buildSarif() {
   });
   return JSON.stringify({
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json', version: '2.1.0',
-    runs: [{ tool: { driver: { name: 'BookA11y Bridge', semanticVersion: APP_VERSION, informationUri: ASSETS.repo + '#readme', rules } }, results }],
+    runs: [{ tool: { driver: { name: 'BookA11y Bridge', semanticVersion: APP_VERSION, informationUri: ASSETS.repo, rules } }, results }],
   }, null, 2) + '\n';
 }
 
