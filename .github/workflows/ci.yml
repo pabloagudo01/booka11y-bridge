@@ -136,8 +136,9 @@ jobs:
           strings build-cmake/wasm/booka11y.wasm | grep -q 'github.com/pabloagudo01/booka11y-bridge'
           BAD1="your-""org"
           BAD2="booka11y-bridge.""example"
+          BAD3="mail""to:"
           for f in build-cmake/wasm/booka11y.wasm build-cmake/wasm/booka11y_reactor.wasm; do
-            if strings "$f" | grep -qE "${BAD1}|${BAD2}|mailto:"; then echo "placeholder leaked in $f"; exit 1; fi
+            if strings "$f" | grep -qE "${BAD1}|${BAD2}|${BAD3}"; then echo "placeholder leaked in $f"; exit 1; fi
           done
           echo "WASM hygiene ok"
 
