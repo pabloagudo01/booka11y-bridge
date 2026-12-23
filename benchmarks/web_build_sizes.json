@@ -4,14 +4,14 @@
   "repo_url": "https://github.com/pabloagudo01/booka11y-bridge",
   "pro_url": "https://github.com/pabloagudo01/booka11y-bridge/issues/new?labels=pro-access&title=Pro%20access%20request",
   "assets": {
-    "index.html": 28043,
-    "app.js": 3561551,
-    "styles.css": 28095,
-    "app.js.gz": 2114723,
-    "index.html.gz": 8365,
-    "styles.css.gz": 6065,
-    "total_raw": 3617689,
-    "total_gz": 2129153
+    "index.html": 37165,
+    "app.js": 3566098,
+    "styles.css": 52543,
+    "app.js.gz": 2116231,
+    "index.html.gz": 10430,
+    "styles.css.gz": 11101,
+    "total_raw": 3655806,
+    "total_gz": 2137762
   },
   "schemas": {
     "onix30-ref": {

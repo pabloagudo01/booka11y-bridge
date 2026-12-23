@@ -14,6 +14,36 @@ const MAX_FILES_PER_SIDE = 24;
 
 // ---------------------------------------------------------------- tiny helpers
 const $ = (sel, root = document) => root.querySelector(sel);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function ico(name, cls) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'ico' + (cls ? ' ' + cls : ''));
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', '#i-' + name);
+  svg.append(use);
+  return svg;
+}
+
+function scoreRing(score) {
+  const pct = Math.max(0, Math.min(100, Number(score) || 0));
+  const C = 333.01; // 2πr, r = 53 (viewBox 120)
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'score-ring');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const cls of ['ring-track', 'ring-fill']) {
+    const circle = document.createElementNS(SVG_NS, 'circle');
+    circle.setAttribute('class', cls);
+    circle.setAttribute('cx', '60');
+    circle.setAttribute('cy', '60');
+    circle.setAttribute('r', '53');
+    if (cls === 'ring-fill') circle.style.setProperty('--ring-offset', (C * (1 - pct / 100)).toFixed(2));
+    svg.append(circle);
+  }
+  return svg;
+}
 
 function unb64(b64) {
   const bin = atob(b64);
@@ -98,9 +128,23 @@ async function copyText(text) {
       ta.remove();
     }
     toast('Copied to clipboard');
+    return true;
   } catch (e) {
     toast('Copy failed — select the text manually');
+    return false;
   }
+}
+
+async function copyFromButton(btn, text) {
+  const ok = await copyText(text);
+  if (!ok || !btn) return;
+  btn.classList.add('copied');
+  btn.replaceChildren(ico('check'), 'Copied');
+  clearTimeout(btn._resetTimer);
+  btn._resetTimer = setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.replaceChildren(ico('copy'), 'Copy snippet');
+  }, 1800);
 }
 
 // ---------------------------------------------------------------- WASI reactor + engine
@@ -359,6 +403,14 @@ function setupDropZone(zone, kind) {
   input.addEventListener('change', () => { const f = Array.from(input.files || []); input.value = ''; addFiles(kind, f); });
 }
 
+function setRunBusy(on) {
+  if (!els.btnRun) return;
+  els.btnRun.classList.toggle('is-busy', !!on);
+  els.btnRun.setAttribute('aria-busy', on ? 'true' : 'false');
+  const label = document.getElementById('btn-run-label');
+  if (label) label.textContent = on ? 'Auditing locally…' : 'Run local cross-audit';
+}
+
 // ---------------------------------------------------------------- audit runner
 async function runAudit() {
   if (state.running || !state.onix.length || !state.epub.length) return;
@@ -366,6 +418,7 @@ async function runAudit() {
   state.audits = [];
   state.active = 0;
   state.issueFilter = 'all';
+  setRunBusy(true);
   updateButtons();
   els.errorBanner.hidden = true;
   els.results.hidden = false;
@@ -378,6 +431,7 @@ async function runAudit() {
     await getEngine();
   } catch (e) {
     state.running = false;
+    setRunBusy(false);
     updateButtons();
     setProgress(null);
     setStatus('error', 'The local WASM engine could not start: ' + errText(e));
@@ -410,6 +464,7 @@ async function runAudit() {
     await new Promise((r) => setTimeout(r, 0));
   }
   state.running = false;
+  setRunBusy(false);
   updateButtons();
   setProgress(null);
   const totalMs = performance.now() - tAll;
@@ -542,8 +597,29 @@ function buildStandaloneHtml() {
     body += '<h3>Scope &amp; limits</h3><div class="card"><ul>' + r.limits.map((l) => `<li>${escHtml(l)}</li>`).join('') + '</ul></div>';
   });
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BookA11y Bridge — audit report</title><style>
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:#f5f7fa;color:#101828;line-height:1.5}main{max-width:1120px;margin:0 auto;padding:30px 20px 60px}h1{font-size:25px;margin:0 0 4px}h2{font-size:20px;margin:30px 0 10px}h3{font-size:17px;margin:22px 0 8px}.card{background:#fff;border:1px solid #d0d5dd;border-radius:10px;padding:14px 16px;margin:10px 0}.meta,.muted{color:#475467;font-size:13px}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.04em}.badge.BLOCK{background:#fee4e2;color:#912018}.badge.REVIEW{background:#fef0c7;color:#93370d}.badge.CLEAR{background:#dcfae6;color:#085d3a}table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e4e7ec;vertical-align:top}th{background:#f2f4f7}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}pre{background:#0d1526;color:#e6edf3;padding:11px 13px;border-radius:8px;overflow:auto;white-space:pre-wrap}code{background:#eef2f6;padding:1px 4px;border-radius:4px}pre code{background:transparent;padding:0}.sev-error{color:#912018;font-weight:700}.sev-warning{color:#93370d;font-weight:700}.sev-info{color:#1849a9;font-weight:700}.pill{display:inline-block;background:#eef2f6;border-radius:999px;padding:1px 8px;font-size:12px}
-</style></head><body><main><h1>BookA11y Bridge — ONIX ↔ EPUB accessibility cross-audit</h1><p class="meta">Generated locally by BookA11y Bridge ${escHtml(APP_VERSION)} · EAA preflight only — not EPUBCheck, not Ace, not a legal certification. · ${new Date().toISOString().slice(0, 10)}</p>${body}<p class="meta">BookA11y Bridge · zero-upload local audit report</p></main></body></html>\n`;
+:root{--paper:#f4efe4;--sheet:#fffdf8;--ink:#1b1a17;--muted:#5e584c;--rule:#d5ccba;--rule2:#e6dfd0;--reds:#f8e2de;--ambers:#f7ebd3;--greens:#e0efe6}
+*{box-sizing:border-box}body{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;margin:0;background:var(--paper);color:var(--ink);line-height:1.6;font-size:15px}
+main{max-width:1120px;margin:0 auto;padding:36px 24px 64px}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.015em}
+h1{font-size:30px;line-height:1.08;margin:0 0 8px}
+h2{font-size:23px;line-height:1.15;margin:36px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+h3{font-size:18px;margin:24px 0 8px}
+header.doc{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:16px 18px;margin:10px 0}
+.meta,.muted{color:var(--muted);font-size:12.5px}
+.badge{display:inline-block;padding:3px 9px;border-radius:2px;font-weight:800;font-size:10.5px;letter-spacing:.08em;vertical-align:middle;border:1px solid transparent}
+.badge.BLOCK{background:var(--reds);color:#7c1b14;border-color:#e2b3ac}.badge.REVIEW{background:var(--ambers);color:#6d4100;border-color:#e1c489}.badge.CLEAR{background:var(--greens);color:#0f4d32;border-color:#b3d6c2}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--rule2);vertical-align:top}
+th{background:#ebe4d5;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink)}
+code,pre{font-family:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-size:11.5px}
+pre{background:#171612;color:#ece5d8;padding:12px 14px;border-radius:3px;overflow:auto;white-space:pre-wrap;line-height:1.55}
+code{background:#ebe4d5;padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
+pre code{background:transparent;padding:0}
+.sev-error{color:#7c1b14;font-weight:700}.sev-warning{color:#6d4100;font-weight:700}.sev-info{color:#163f78;font-weight:700}
+.pill{display:inline-block;background:#ebe4d5;border:1px solid var(--rule);border-radius:2px;padding:2px 7px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px}
+@media print{body{background:#fff}main{padding:0}.card,pre,table{break-inside:avoid}}
+</style></head><body><main><header class="doc"><h1>BookA11y Bridge — ONIX ↔ EPUB accessibility cross-audit</h1><p class="meta">Generated locally by BookA11y Bridge ${escHtml(APP_VERSION)} · EAA preflight only — not EPUBCheck, not Ace, not a legal certification. · ${new Date().toISOString().slice(0, 10)}</p></header>${body}<p class="meta">BookA11y Bridge · zero-upload local audit report · v${escHtml(APP_VERSION)}</p></main></body></html>\n`;
 }
 
 function download(name, text, mime) {
@@ -566,13 +642,13 @@ function renderExports() {
   if (!state.audits.length) return;
   const multi = state.audits.length > 1;
   const stem = multi ? 'booka11y-portfolio' : 'booka11y-' + safeStem(state.audits[state.active] ? state.audits[state.active].epubName : 'audit');
-  const btn = (label, title, fn) => h('button', { type: 'button', class: 'btn btn-secondary btn-sm', title, text: label, on: { click: fn } });
+  const btn = (label, title, fn, iconName) => h('button', { type: 'button', class: 'btn btn-secondary btn-sm', title, on: { click: fn } }, ico(iconName), label);
   host.append(
-    btn('JSON', 'Download deterministic JSON audit report', () => download(stem + '.json', portfolioJson(!multi), 'application/json')),
-    btn('CSV', 'Download findings as CSV', () => download(stem + '.csv', buildCsv(), 'text/csv')),
-    btn('SARIF', 'Download SARIF 2.1.0 for code scanning', () => download(stem + '.sarif', buildSarif(), 'application/sarif+json')),
-    btn('HTML', 'Download a standalone report', () => download(stem + '.html', buildStandaloneHtml(), 'text/html')),
-    btn('Print', 'Print the current report', () => window.print()),
+    btn('JSON', 'Download deterministic JSON audit report', () => download(stem + '.json', portfolioJson(!multi), 'application/json'), 'download'),
+    btn('CSV', 'Download findings as CSV', () => download(stem + '.csv', buildCsv(), 'text/csv'), 'download'),
+    btn('SARIF', 'Download SARIF 2.1.0 for code scanning', () => download(stem + '.sarif', buildSarif(), 'application/sarif+json'), 'download'),
+    btn('HTML', 'Download a standalone report', () => download(stem + '.html', buildStandaloneHtml(), 'text/html'), 'download'),
+    btn('Print', 'Print the current report', () => window.print(), 'printer'),
   );
 }
 
@@ -642,11 +718,12 @@ function renderActive() {
     ['Local time', `${(timing.totalMs / 1000).toFixed(2)} s (XSD compile ${(timing.compileMs / 1000).toFixed(2)} s, validate ${timing.validateMs.toFixed(0)} ms, engine ${timing.engineMs.toFixed(0)} ms)`],
     ['Engine', `${r.engine.name} ${r.engine.version} · ruleset ${r.engine.ruleset}`],
   ];
-  const summaryCard = h('div', { class: 'summary-card' },
+  const summaryCard = h('div', { class: 'summary-card verdict-' + v },
     h('div', { class: 'score-box ' + v, role: 'img', 'aria-label': `Score ${s.score} out of 100, verdict ${v}` },
+      scoreRing(s.score),
       h('span', { class: 'score-num', text: String(s.score) }), h('span', { class: 'score-den', text: 'of 100' })),
     h('div', { class: 'summary-main' },
-      h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' } },
+      h('div', { class: 'summary-badges' },
         h('span', { class: 'badge ' + v, text: v === 'BLOCK' ? 'BLOCK · fix required' : v === 'REVIEW' ? 'REVIEW · warnings' : 'CLEAR · no findings' }),
         h('span', { class: 'pill pill-neutral', text: `${a.onixName} × ${a.epubName}` }),
       ),
@@ -712,8 +789,8 @@ function renderActive() {
   if (!shown.length) {
     issueList.append(h('div', { class: 'empty-state', text: state.issueFilter === 'all' ? 'No findings. Every rule that could be evaluated passed.' : 'No findings at this severity.' }));
   }
-  for (const is of shown) {
-    issueList.append(h('article', { class: 'issue ' + is.severity },
+  shown.forEach((is, idx) => {
+    issueList.append(h('article', { class: 'issue ' + is.severity, style: '--i:' + idx },
       h('div', { class: 'issue-head' },
         h('span', { class: 'badge sev-' + is.severity, text: is.severity }),
         h('code', { class: 'issue-id', text: is.id }),
@@ -724,7 +801,7 @@ function renderActive() {
       (is.evidence && is.evidence.length) ? h('div', {}, h('span', { class: 'ev-label', text: 'Evidence' }), h('ul', { class: 'ev-list' }, is.evidence.map((e) => h('li', { text: e })))) : null,
       is.suggestion ? h('div', {}, h('span', { class: 'next-label', text: 'Next step' }), h('div', { class: 'suggestion', text: is.suggestion })) : null,
     ));
-  }
+  });
   const findingsBlock = h('section', { class: 'section-block', 'aria-labelledby': 'findings-title' },
     h('h3', { id: 'findings-title', text: 'Findings' }),
     h('p', { class: 'section-sub', text: 'Every finding cites the ONIX code, EPUB metadata value or observed content fact it is based on.' }),
@@ -760,7 +837,7 @@ function renderActive() {
         h('p', { class: 'rationale', text: rp.rationale }),
         h('pre', { tabindex: '0', 'aria-label': 'Repair snippet' }, h('code', { text: rp.snippet })),
         h('div', { class: 'repair-actions' },
-          h('button', { type: 'button', class: 'btn btn-secondary btn-sm', text: 'Copy snippet', on: { click: () => copyText(rp.snippet) } }),
+          h('button', { type: 'button', class: 'btn btn-secondary btn-sm', on: { click: (e) => copyFromButton(e.currentTarget, rp.snippet) } }, ico('copy'), 'Copy snippet'),
         ),
       )),
     );
@@ -789,6 +866,7 @@ function renderActive() {
 function renderMatrix(r) {
   const wrap = h('div', { class: 'table-wrap' });
   const table = h('table', { class: 'matrix' });
+  table.append(h('caption', { class: 'sr-only', text: 'Claim agreement matrix: ONIX codes, EPUB values, observed content and status' }));
   table.append(h('thead', {}, h('tr', {},
     h('th', { scope: 'col', text: 'Feature' }), h('th', { scope: 'col', text: 'ONIX codes' }), h('th', { scope: 'col', text: 'EPUB values' }),
     h('th', { scope: 'col', text: 'Observed in EPUB content' }), h('th', { scope: 'col', text: 'Status' }), h('th', { scope: 'col', text: 'Evidence detail' }),
@@ -831,6 +909,71 @@ async function loadDemo() {
   }
 }
 
+function setupNav() {
+  const header = document.getElementById('site-header');
+  if (header) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { header.classList.toggle('is-scrolled', window.scrollY > 6); ticking = false; });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    const close = () => {
+      document.body.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    };
+    toggle.addEventListener('click', () => {
+      const open = !document.body.classList.contains('nav-open');
+      document.body.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { close(); toggle.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (document.body.classList.contains('nav-open') && !e.target.closest('.site-header')) close();
+    });
+  }
+  const links = Array.from(document.querySelectorAll('.site-nav a[data-nav]'));
+  const targets = links.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    const spy = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (!en.isIntersecting) continue;
+        const id = en.target.id;
+        links.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
+      }
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    targets.forEach((t) => spy.observe(t));
+  }
+}
+
+function setupReveal() {
+  const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (!nodes.length) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduced) {
+    nodes.forEach((n) => n.classList.add('is-visible'));
+    return;
+  }
+  nodes.forEach((n) => n.classList.add('reveal-init'));
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  requestAnimationFrame(() => nodes.forEach((n) => io.observe(n)));
+}
+
 function init() {
   cacheEls();
   setupDropZone(els.dropOnix, 'onix');
@@ -846,9 +989,13 @@ function init() {
     els.portfolioBar.replaceChildren();
     setStatus('', 'Cleared. Add one ONIX file and one EPUB file to start. Nothing is sent anywhere.');
   });
+  setupNav();
+  setupReveal();
   updateButtons();
-  // Warm up the WASM engine in the background so the first audit starts instantly.
-  setTimeout(() => { getEngine().catch(() => {}); }, 300);
+  // Warm up the WASM engine while the browser is idle so the first audit starts instantly.
+  const warmEngine = () => { getEngine().catch(() => {}); };
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(warmEngine, { timeout: 2200 });
+  else setTimeout(warmEngine, 450);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -5,9 +5,11 @@
     {
       "name": "demo_overclaim_degruyter_style",
       "ok": true,
-      "verdict": "BLOCK \u00b7 fix required",
+      "verdict": "BLOCK · fix required",
       "score": "64",
-      "status": "Done in 0.11 s \u2014 1 of 1 pair(s) BLOCK: 3 error(s), 4 warning(s). Everything stayed in this tab.",
+      "status": "Done in 0.11 s — 1 of 1 pair(s) BLOCK: 3 error(s), 4 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
       "issues": [
         "ONIX_CONFORMANCE_WITHOUT_CERTIFIER",
         "ONIX_CONFORMANCE_WITHOUT_DATE",
@@ -25,25 +27,49 @@
       "matrix_rows": 20,
       "repairs": 3,
       "meta": [
-        "ONIX3.0 \u00b7 reference \u00b7 1 product",
+        "ONIX3.0 · reference · 1 product",
         "ONIX XSDvalid",
-        "EPUBEPUB 3.0 \u00b7 569 KB",
-        "MatchISBN-13 \u00b7 fixture-overclaim-9798238013428",
+        "EPUBEPUB 3.0 · 569 KB",
+        "MatchISBN-13 · fixture-overclaim-9798238013428",
         "ONIX fileoverclaim_degruyter_style.xml",
         "EPUB file1342.epub3.images.epub",
-        "Local time0.11 s (XSD compile 0.07 s, validate 2 ms, engine 28 ms)",
-        "Enginebooka11y-engine 1.0.0 \u00b7 ruleset 2026-12-22"
+        "Local time0.11 s (XSD compile 0.08 s, validate 2 ms, engine 28 ms)",
+        "Enginebooka11y-engine 1.0.0 · ruleset 2026-12-22"
       ],
-      "title": "BookA11y Bridge \u2014 local ONIX \u2194 EPUB accessibility cross-audit (0 uploads)",
-      "h1": "Your ONIX says the book is accessible.Does the EPUB agree?",
-      "cta_links": 4
+      "meta_v": [
+        "3.0 · reference · 1 product",
+        "valid",
+        "EPUB 3.0 · 569 KB",
+        "ISBN-13 · fixture-overclaim-9798238013428",
+        "overclaim_degruyter_style.xml",
+        "1342.epub3.images.epub",
+        "0.11 s (XSD compile 0.08 s, validate 2 ms, engine 28 ms)",
+        "booka11y-engine 1.0.0 · ruleset 2026-12-22"
+      ],
+      "export_labels": [
+        "JSON",
+        "CSV",
+        "SARIF",
+        "HTML",
+        "Print"
+      ],
+      "results_visible": true,
+      "score_ring": true,
+      "limits_visible": true,
+      "cta_links": 4,
+      "badge_first": "BLOCK · fix required",
+      "btn_busy_cleared": true,
+      "h1": "Your ONIX says the book is accessible. Does the EPUB agree?",
+      "title": "BookA11y Bridge — local ONIX ↔ EPUB accessibility cross-audit (0 uploads)"
     },
     {
       "name": "clean_ref_30",
       "ok": true,
-      "ms": 245,
-      "status": "Done in 0.04 s \u2014 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
-      "verdict": "CLEAR \u00b7 no findings",
+      "ms": 270,
+      "status": "Done in 0.03 s — 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "CLEAR · no findings",
       "score": "100",
       "xsd": "valid",
       "issues": []
@@ -51,9 +77,11 @@
     {
       "name": "clean_short_30",
       "ok": true,
-      "ms": 305,
-      "status": "Done in 0.10 s \u2014 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
-      "verdict": "CLEAR \u00b7 no findings",
+      "ms": 541,
+      "status": "Done in 0.11 s — 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "CLEAR · no findings",
       "score": "100",
       "xsd": "valid",
       "issues": []
@@ -61,9 +89,11 @@
     {
       "name": "clean_ref_31",
       "ok": true,
-      "ms": 298,
-      "status": "Done in 0.10 s \u2014 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
-      "verdict": "CLEAR \u00b7 no findings",
+      "ms": 321,
+      "status": "Done in 0.10 s — 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "CLEAR · no findings",
       "score": "100",
       "xsd": "valid",
       "issues": []
@@ -71,9 +101,11 @@
     {
       "name": "clean_short_31",
       "ok": true,
-      "ms": 298,
-      "status": "Done in 0.10 s \u2014 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
-      "verdict": "CLEAR \u00b7 no findings",
+      "ms": 552,
+      "status": "Done in 0.10 s — 1 pair(s) audited: 0 error(s), 0 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "CLEAR · no findings",
       "score": "100",
       "xsd": "valid",
       "issues": []
@@ -81,9 +113,11 @@
     {
       "name": "official_ref_30",
       "ok": true,
-      "ms": 243,
-      "status": "Done in 0.04 s \u2014 1 of 1 pair(s) BLOCK: 1 error(s), 1 warning(s). Everything stayed in this tab.",
-      "verdict": "BLOCK \u00b7 fix required",
+      "ms": 271,
+      "status": "Done in 0.04 s — 1 of 1 pair(s) BLOCK: 1 error(s), 1 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "BLOCK · fix required",
       "score": "89",
       "xsd": "valid",
       "issues": [
@@ -94,9 +128,11 @@
     {
       "name": "official_short_30",
       "ok": true,
-      "ms": 242,
-      "status": "Done in 0.04 s \u2014 1 of 1 pair(s) BLOCK: 1 error(s), 1 warning(s). Everything stayed in this tab.",
-      "verdict": "BLOCK \u00b7 fix required",
+      "ms": 485,
+      "status": "Done in 0.04 s — 1 of 1 pair(s) BLOCK: 1 error(s), 1 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "BLOCK · fix required",
       "score": "89",
       "xsd": "valid",
       "issues": [
@@ -107,9 +143,11 @@
     {
       "name": "official_ref_30_blockupdate",
       "ok": true,
-      "ms": 232,
-      "status": "Done in 0.04 s \u2014 1 of 1 pair(s) BLOCK: 1 error(s), 1 warning(s). Everything stayed in this tab.",
-      "verdict": "BLOCK \u00b7 fix required",
+      "ms": 491,
+      "status": "Done in 0.04 s — 1 of 1 pair(s) BLOCK: 1 error(s), 1 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "BLOCK · fix required",
       "score": "89",
       "xsd": "valid",
       "issues": [
@@ -120,7 +158,11 @@
     {
       "name": "invalid_onix_unknown_element",
       "ok": true,
-      "verdict": "BLOCK \u00b7 fix required",
+      "ms": 506,
+      "status": "Done in 0.04 s — 1 of 1 pair(s) BLOCK: 1 error(s), 0 warning(s). Everything stayed in this tab.",
+      "status_done": true,
+      "status_error": false,
+      "verdict": "BLOCK · fix required",
       "score": "92",
       "xsd": "invalid (1 errors)",
       "issues": [
@@ -130,7 +172,7 @@
     {
       "name": "xxe_doctype_rejected",
       "ok": true,
-      "verdict": "BLOCK \u00b7 fix required",
+      "verdict": "BLOCK · fix required",
       "xsd": "skipped (1 errors)",
       "issues": [
         "ONIX_XML_PARSE"
@@ -138,14 +180,14 @@
       "body_has_root": false
     }
   ],
-  "load_ms": 1447,
-  "demo_ms": 220,
+  "load_ms": 1360,
+  "demo_ms": 926,
   "downloads": [
     {
       "label": "JSON",
       "filename": "booka11y-1342.epub3.images.json",
-      "bytes": 18704,
-      "sha256": "5cf3946870dcbf4bb5be7fa5d38e048b65a86fcabc6f17daaa689eb2e5f354db",
+      "bytes": 18928,
+      "sha256": "17d9090b6760806317880fe4a9088410a5a184b77b282b6c45a0245323a9b1b8",
       "schema": "booka11y-bridge/audit/1.0",
       "verdict": "BLOCK",
       "score": 64,
@@ -155,57 +197,51 @@
     {
       "label": "CSV",
       "filename": "booka11y-1342.epub3.images.csv",
-      "bytes": 5093,
-      "sha256": "7246ca2d9b0e6ef176fa3243344be9a3fd01b59ec837604a395789c2ad509809"
+      "bytes": 6645,
+      "sha256": "927fd762fe6f7be24ebb5fbf250f64d15f9dbc80c8047fd4410440d3a48a7928"
     },
     {
       "label": "SARIF",
       "filename": "booka11y-1342.epub3.images.sarif",
-      "bytes": 14363,
-      "sha256": "9de873883a2782858cb33ce0708acce1eb49f039873bcca964597bd84762d3a7"
+      "bytes": 14360,
+      "sha256": "f51f8f1444a45f5bf3a2809829464a0b5f311f14d05a62958c89aabe92f16473"
     },
     {
       "label": "HTML",
       "filename": "booka11y-1342.epub3.images.html",
-      "bytes": 17807,
-      "sha256": "5f24d7d001b1a5ea8e8e80e590011937117583ecdb8fd4632ddf726693dc3ca0"
+      "bytes": 19013,
+      "sha256": "77f52005f333bc92cb2dc05dea1bd1f080bc7d60b94ab22a8fe96bea1beacd39",
+      "has_limits": true,
+      "has_new_style": true,
+      "has_verdict": true
     }
   ],
   "determinism": {
     "pass": true,
-    "passes": 2,
     "pairs": [
       {
         "label": "JSON",
-        "sha256_pass1": "5cf3946870dcbf4bb5be7fa5d38e048b65a86fcabc6f17daaa689eb2e5f354db",
-        "sha256_pass2": "5cf3946870dcbf4bb5be7fa5d38e048b65a86fcabc6f17daaa689eb2e5f354db",
-        "bytes_pass1": 18704,
-        "bytes_pass2": 18704,
-        "identical": true
+        "identical": true,
+        "sha256": "17d9090b6760806317880fe4a9088410a5a184b77b282b6c45a0245323a9b1b8",
+        "bytes": 18928
       },
       {
         "label": "CSV",
-        "sha256_pass1": "7246ca2d9b0e6ef176fa3243344be9a3fd01b59ec837604a395789c2ad509809",
-        "sha256_pass2": "7246ca2d9b0e6ef176fa3243344be9a3fd01b59ec837604a395789c2ad509809",
-        "bytes_pass1": 5093,
-        "bytes_pass2": 5093,
-        "identical": true
+        "identical": true,
+        "sha256": "927fd762fe6f7be24ebb5fbf250f64d15f9dbc80c8047fd4410440d3a48a7928",
+        "bytes": 6645
       },
       {
         "label": "SARIF",
-        "sha256_pass1": "9de873883a2782858cb33ce0708acce1eb49f039873bcca964597bd84762d3a7",
-        "sha256_pass2": "9de873883a2782858cb33ce0708acce1eb49f039873bcca964597bd84762d3a7",
-        "bytes_pass1": 14363,
-        "bytes_pass2": 14363,
-        "identical": true
+        "identical": true,
+        "sha256": "f51f8f1444a45f5bf3a2809829464a0b5f311f14d05a62958c89aabe92f16473",
+        "bytes": 14360
       },
       {
         "label": "HTML",
-        "sha256_pass1": "5f24d7d001b1a5ea8e8e80e590011937117583ecdb8fd4632ddf726693dc3ca0",
-        "sha256_pass2": "5f24d7d001b1a5ea8e8e80e590011937117583ecdb8fd4632ddf726693dc3ca0",
-        "bytes_pass1": 17807,
-        "bytes_pass2": 17807,
-        "identical": true
+        "identical": true,
+        "sha256": "77f52005f333bc92cb2dc05dea1bd1f080bc7d60b94ab22a8fe96bea1beacd39",
+        "bytes": 19013
       }
     ]
   },
@@ -214,7 +250,31 @@
     "unlabeled_buttons": 0,
     "lang": "en",
     "skip_link": true,
-    "inputs_with_label": true
+    "inputs_with_label": true,
+    "hidden_reveals_after_scroll": 16,
+    "horizontal_overflow_desktop": false
+  },
+  "static_checks": {
+    "limits_in_page": true,
+    "mailto_links": 0,
+    "pro_issue_links": 3,
+    "external_subresources": [],
+    "h1_count": 1,
+    "reveal_hidden_before_scroll": 16
+  },
+  "copy_feedback": {
+    "label": "Copied",
+    "copied": true
+  },
+  "mobile_reduced_motion": {
+    "nav_hidden": true,
+    "toggle_visible": true,
+    "hidden_reveals": 0,
+    "overflow_x": false,
+    "doc_width": 390,
+    "inner_width": 390,
+    "nav_opens": true,
+    "nav_esc_closes": true
   },
   "network_requests": [
     {
